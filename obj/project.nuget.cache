@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "OvlfdxcD2+wqepsHxzx3epGRBkoM5K0q37frOX49mKAElPypT6W+VCxeqp8amKjn90DIA7bb/6ObzD6t3LQ5ug==",
+  "success": true,
+  "projectFilePath": "C:\\Users\\User\\Documents\\木原拳児\\HinataPhotoLog\\HinataPhotoLog.fsproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\User\\.nuget\\packages\\fsharp.core\\7.0.200\\fsharp.core.7.0.200.nupkg.sha512"
+  ],
+  "logs": []
+}
