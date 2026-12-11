@@ -5,14 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>生写真管理帳 - 竹内希来里 & 蔵盛妃那乃</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#38bdf8">
+    <meta name="theme-color" content="#0284c7">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <style>
         :root {
             --primary: #0284c7;
             --primary-light: #e0f2fe;
-            --accent-kirari: #eab308;
-            --accent-hinano: #ec4899;
             --bg: #f8fafc;
             --card: #ffffff;
             --text: #1e293b;
@@ -33,7 +31,7 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
             background: var(--bg);
             color: var(--text);
-            padding-bottom: 80px;
+            padding-bottom: 84px;
         }
 
         /* ヘッダー */
@@ -52,24 +50,34 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
+            gap: 6px;
         }
 
         .header-title {
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 700;
             margin: 0;
+            white-space: nowrap;
         }
 
-        .backup-btns button {
-            background: rgba(255,255,255,0.2);
-            border: 1px solid rgba(255,255,255,0.4);
-            color: white;
-            border-radius: 6px;
-            padding: 4px 8px;
-            font-size: 0.75rem;
-            margin-left: 4px;
-            cursor: pointer;
+        .backup-btns {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
         }
+
+            .backup-btns button {
+                background: rgba(255,255,255,0.22);
+                border: 1px solid rgba(255,255,255,0.45);
+                color: white;
+                border-radius: 6px;
+                padding: 4px 7px;
+                font-size: 0.72rem;
+                font-weight: 600;
+                cursor: pointer;
+                white-space: nowrap;
+            }
 
         /* メンバー切替タブ */
         .member-tabs {
@@ -141,7 +149,7 @@
         }
 
         .search-input {
-            flex: 1;
+            width: 100%;
             padding: 8px 12px;
             border: 1px solid var(--border);
             border-radius: 8px;
@@ -180,6 +188,15 @@
             gap: 12px;
         }
 
+        .empty-box {
+            background: white;
+            border-radius: 12px;
+            padding: 24px 16px;
+            text-align: center;
+            border: 1px dashed #cbd5e1;
+            color: var(--muted);
+        }
+
         .photo-card {
             background: var(--card);
             border-radius: 12px;
@@ -192,14 +209,43 @@
                 border-left: 4px solid var(--owned);
             }
 
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
         .card-meta {
             font-size: 0.72rem;
             color: var(--muted);
-            margin-bottom: 4px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            line-height: 1.4;
+            flex: 1;
         }
+
+        .card-tools {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .tool-btn {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 6px;
+            padding: 3px 7px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+            .tool-btn:disabled {
+                opacity: 0.35;
+                cursor: default;
+            }
 
         .comp-badge {
             background: var(--owned);
@@ -208,6 +254,8 @@
             padding: 2px 6px;
             border-radius: 4px;
             font-size: 0.68rem;
+            display: inline-block;
+            margin-right: 4px;
         }
 
         .card-title {
@@ -217,15 +265,30 @@
             line-height: 1.35;
         }
 
-        /* カットボタン群 */
+        /* カットボタン群（枚数に応じて自動調整） */
         .cuts-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
             gap: 6px;
         }
 
-            .cuts-grid.single-cut {
+            .cuts-grid.cols-1 {
                 grid-template-columns: 1fr;
+            }
+
+            .cuts-grid.cols-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cuts-grid.cols-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .cuts-grid.cols-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .cuts-grid.cols-many {
+                grid-template-columns: repeat(3, 1fr);
             }
 
         .cut-btn {
@@ -252,6 +315,7 @@
             font-size: 0.75rem;
             font-weight: 700;
             color: var(--text);
+            text-align: center;
         }
 
         .cut-status {
@@ -294,7 +358,7 @@
             background: white;
             border-radius: 16px;
             width: 100%;
-            max-width: 400px;
+            max-width: 420px;
             padding: 20px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.2);
             max-height: 90vh;
@@ -310,8 +374,47 @@
         .modal-sub {
             font-size: 0.8rem;
             color: var(--muted);
-            margin: 0 0 16px 0;
+            margin: 0 0 14px 0;
         }
+
+        .field-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--muted);
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        /* カット選択チェックボックス群 */
+        .cut-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .cut-check-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: #f8fafc;
+        }
+
+            .cut-check-label input {
+                width: 16px;
+                height: 16px;
+                accent-color: var(--primary);
+            }
 
         .preview-area {
             width: 100%;
@@ -370,6 +473,12 @@
             color: #b91c1c;
         }
 
+        .btn-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
         /* 追加ボタン */
         .fab {
             position: fixed;
@@ -393,6 +502,7 @@
         <div class="header-top">
             <h1 class="header-title">📷 生写真管理帳</h1>
             <div class="backup-btns">
+                <button onclick="resetToInitialList()" title="初期リストを再読込">初期読込</button>
                 <button onclick="exportBackup()">保存</button>
                 <button onclick="document.getElementById('importFile').click()">復元</button>
                 <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
@@ -426,7 +536,7 @@
 
     <div id="listContainer" class="list-container"></div>
 
-    <button class="fab" onclick="openAddModal()">＋ 衣装追加</button>
+    <button class="fab" onclick="openFormModal(null)">＋ 衣装追加</button>
 
     <!-- カット編集・写真登録モーダル -->
     <div id="cutModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'cutModal')">
@@ -441,7 +551,6 @@
             <div class="modal-actions">
                 <button id="toggleOwnedBtn" class="btn btn-owned" onclick="toggleOwnedState()">所持にする</button>
 
-                <!-- カメラ撮影 or ギャラリー選択 -->
                 <label class="btn btn-primary" style="display:block;">
                     📷 写真を撮る / 画像を選択
                     <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)">
@@ -453,616 +562,807 @@
         </div>
     </div>
 
-    <!-- 新規衣装追加モーダル -->
-    <div id="addModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'addModal')">
+    <!-- 衣装の追加・編集モーダル（既存・新規共通） -->
+    <div id="formModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'formModal')">
         <div class="modal-box">
-            <h3 class="modal-title">新しい生写真をリストに追加</h3>
-            <p class="modal-sub">今後の新発売生写真などを手動追加できます</p>
-            <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
-                <input type="text" id="newYear" class="search-input" placeholder="発売年 (例: 2027)">
-                <input type="text" id="newEvent" class="search-input" placeholder="発売イベント/時期 (例: 8回目のひな誕祭)">
-                <input type="text" id="newName" class="search-input" placeholder="生写真タイトル(衣装名)">
-                <select id="newType" class="search-input">
-                    <option value="4cut">4種コンプ（全身・ウエスト・アップ・座り）</option>
-                    <option value="1cut">1種のみ（特典・限定カット等）</option>
-                </select>
+            <h3 id="formModalTitle" class="modal-title">生写真の追加・編集</h3>
+            <p class="modal-sub">名前や存在するカットの種類を自由に変更できます</p>
+
+            <div class="form-group">
+                <label class="field-label">発売年</label>
+                <input type="text" id="formYear" class="search-input" placeholder="例: 2026">
             </div>
+            <div class="form-group">
+                <label class="field-label">発売イベント / 時期</label>
+                <input type="text" id="formEvent" class="search-input" placeholder="例: ７回目のひな誕祭">
+            </div>
+            <div class="form-group">
+                <label class="field-label">生写真タイトル（衣装名）</label>
+                <input type="text" id="formName" class="search-input" placeholder="例: 「JOYFUL LOVE」MV衣装">
+            </div>
+
+            <div class="form-group">
+                <label class="field-label">存在するカットを選択（複数可・自由変更）</label>
+                <div class="cut-selector-grid" id="cutPresetGrid">
+                    <label class="cut-check-label"><input type="checkbox" value="全身"> 全身</label>
+                    <label class="cut-check-label"><input type="checkbox" value="ウエスト"> ウエスト</label>
+                    <label class="cut-check-label"><input type="checkbox" value="アップ"> アップ</label>
+                    <label class="cut-check-label"><input type="checkbox" value="座り"> 座り</label>
+                    <label class="cut-check-label"><input type="checkbox" value="限定カット"> 限定カット(1種)</label>
+                </div>
+                <input type="text" id="formCustomCuts" class="search-input" placeholder="その他のカット名（例: ヨリ, チュウ, ヒキ ※カンマ区切り）">
+            </div>
+
+            <div id="editOnlyTools" style="display:none; margin-bottom:14px;">
+                <label class="field-label">リスト内の並び順移動</label>
+                <div class="btn-row-2" style="margin-bottom:8px;">
+                    <button type="button" class="btn btn-outline" style="padding:8px; font-size:0.8rem;" onclick="moveItemEdge('top')">⏫ 一番上へ移動</button>
+                    <button type="button" class="btn btn-outline" style="padding:8px; font-size:0.8rem;" onclick="moveItemEdge('bottom')">⏬ 一番下へ移動</button>
+                </div>
+            </div>
+
             <div class="modal-actions">
-                <button class="btn btn-primary" onclick="addNewItem()">リストに追加する</button>
-                <button class="btn btn-outline" onclick="closeModal('addModal')">キャンセル</button>
+                <button class="btn btn-primary" onclick="saveFormItem()">保存する</button>
+                <button id="deleteItemBtn" class="btn btn-danger" style="display:none;" onclick="deleteCurrentItem()">この衣装をリストから削除</button>
+                <button class="btn btn-outline" onclick="closeModal('formModal')">キャンセル</button>
             </div>
         </div>
     </div>
 
     <script>
-// ==========================================
-// 1. 初期マスターデータ（○の有無はすべて未所持にリセット済）
-// ==========================================
-const INITIAL_DATA = {
-  kirari: [
-    ["2022","月と星が踊るMidnight 初回仕様限定盤","メンバー生写真"],
-    ["2023","One choice 初回仕様限定盤","メンバー生写真"],
-    ["2023","四期生「おもてなし会」","「ブルーベリー&ラズベリー」MV衣装"],
-    ["2023","四期生「おもてなし会」","「ブルーベリー&ラズベリー」MV制服"],
-    ["2023","四期生「おもてなし会」","8th制服"],
-    ["2023","四期生「おもてなし会」","2023年 四期生振袖衣装"],
-    ["2023","4回目のひな誕祭","9th制服"],
-    ["2023","4回目のひな誕祭","オーディション制服"],
-    ["2023","4回目のひな誕祭","花柄コーデ"],
-    ["2023","One choice","「シーラカンス」MV衣装(青)"],
-    ["2023","One choice","「シーラカンス」MV衣装(白)"],
-    ["2023","影山優佳卒業セレモニー","「シーラカンス」MV制服"],
-    ["2023","Am I ready? 初回仕様限定盤","メンバー生写真"],
-    ["2023","Happy Train Tour 2023①","「4回目のひな誕祭」オープニング青衣装"],
-    ["2023","Happy Train Tour 2023①","「青春の馬」ブルーグラデーション衣装"],
-    ["2023","Happy Train Tour 2023①","2023年 浴衣衣装"],
-    ["2023","Am I ready?","「Am I ready?」ジャケット写真衣装"],
-    ["2023","Am I ready?","「見たことない魔物」MV制服"],
-    ["2023","Am I ready?","2023年 ハロウィン衣装"],
-    ["2023","新参者 LIVE at THEATER MILANO-Za","「キュン」MV衣装"],
-    ["2023","新参者 LIVE at THEATER MILANO-Za","2023年 読書コーデ"],
-    ["2023","脈打つ感情 初回仕様限定盤","メンバー生写真"],
-    ["2023","Happy Train Tour 2023②","ネイビーサンタ衣装"],
-    ["2023","2024年新春福袋","2024年 振袖衣装"],
-    ["2023","2024年新春福袋","どうぶつ着ぐるみ"],
-    ["2024","日向坂46 OFFICIAL GOODS","「脈打つ感情」ジャケット写真衣装"],
-    ["2024","日向坂46 OFFICIAL GOODS","2024年 秋冬私服コーデ"],
-    ["2024","5回目のひな誕祭","「４回目のひな誕祭」黄色衣装"],
-    ["2024","5回目のひな誕祭","2023年 年末歌唱衣装"],
-    ["2024","5回目のひな誕祭","2024年 春私服コーデ"],
-    ["2024","君はハニーデュー 初回仕様限定盤","メンバー生写真"],
-    ["2024","君はハニーデュー","「君はハニーデュー」ジャケット写真衣装"],
-    ["2024","君はハニーデュー","「雨が降ったって」MV衣装(帽子：無)"],
-    ["2024","君はハニーデュー","「雨が降ったって」MV衣装(帽子：有)"],
-    ["2024","11th Single ひなた坂46 LIVE","「錆びつかない剣を持て！」MV衣装(青)"],
-    ["2024","11th Single ひなた坂46 LIVE","「錆びつかない剣を持て！」MV衣装(黄)"],
-    ["2024","11th Single ひなた坂46 LIVE","「僕なんか」歌唱衣装"],
-    ["2024","11th Single ひなた坂46 LIVE","Tシャツコーデ"],
-    ["2024","四期生ライブ","けやき坂46 1stアルバム制服"],
-    ["2024","四期生ライブ","「ひなくり2022」探検隊衣装"],
-    ["2024","四期生ライブ","「恋は逃げ足が速い」MV衣装"],
-    ["2024","四期生ライブ","「Happy Smile Tour 2022」オープニング衣装"],
-    ["2024","ひなたフェス2024","2024年 浴衣"],
-    ["2024","ひなたフェス2024","「キツネ」歌唱衣装"],
-    ["2024","ひなたフェス2024","「W-KEYAKI FES. 2022」カラフル衣装"],
-    ["2024","絶対的第六感 初回仕様限定盤","メンバー生写真"],
-    ["2024","12th Single ひなた坂46 LIVE","「君を覚えてない」MV衣装(野外)"],
-    ["2024","12th Single ひなた坂46 LIVE","「君を覚えてない」MV衣装(室内)"],
-    ["2024","12th Single ひなた坂46 LIVE","2024年 ハロウィン衣装"],
-    ["2024","絶対的第六感","「絶対的第六感」ジャケット写真衣装"],
-    ["2024","絶対的第六感","2024年 夏フェス衣装"],
-    ["2024","絶対的第六感","日向坂46 空色ジャージ"],
-    ["2024","Happy Magical Tour 2024","「Happy Train Tour 2023」ライブ衣装"],
-    ["2024","Happy Magical Tour 2024","「11th Single ひなた坂46 LIVE」ライブ衣装"],
-    ["2024","Happy Magical Tour 2024","ロングニットワンピース"],
-    ["2024","Happy Magical Tour 2024","「夕日Dance」MV衣装(制服)"],
-    ["2024","Happy Magical Tour 2024","「夕日Dance」MV衣装(衣装)"],
-    ["2024","丹生明里 卒業セレモニー","「ドレミソラシド」MV衣装"],
-    ["2024","丹生明里 卒業セレモニー","「ひなくり2022」ライブ衣装"],
-    ["2024","Happy Train Tour 2024 東京ドーム公演記念","「Happy Train Tour 2023」サンタ衣装"],
-    ["2024","Happy Train Tour 2024 東京ドーム公演記念","12th制服"],
-    ["2024","Happy Train Tour 2024 東京ドーム公演記念","「３回目のひな誕祭」リメイクモザイク衣装"],
-    ["2024","Happy Train Tour 2024 東京ドーム公演記念","ねこみみコーデ"],
-    ["2024","Happy Train Tour 2024 東京ドーム公演記念","「卒業写真だけが知ってる」東京ドーム限定×1", true],
-    ["2024","2025年新春福袋","2025年 振袖"],
-    ["2024","2025年新春福袋","2024年 夏フェス衣装"],
-    ["2024","2025年新春福袋","巫女"],
-    ["2024","2025年新春福袋","「ドレミソラシド」MV衣装×1（福袋特典）", true],
-    ["2025","東村芽依 卒業セレモニー","「ひなたフェス2024」花柄衣装"],
-    ["2025","東村芽依 卒業セレモニー","ホワイトコーデ"],
-    ["2025","卒業写真だけが知ってる 初回仕様限定盤","メンバー生写真"],
-    ["2025","6回目のひな誕祭","「Happy Magical Tour 2024」オープニング衣装"],
-    ["2025","6回目のひな誕祭","「卒業写真だけが知ってる」ジャケット写真衣装"],
-    ["2025","6回目のひな誕祭","おうちコーデ"],
-    ["2025","6回目のひな誕祭","「ひなたフェス2024」花柄衣装(ミニ生写真)"],
-    ["2025","13th Single ひなた坂46 LIVE","「SUZUKA」MV衣装(室内)"],
-    ["2025","13th Single ひなた坂46 LIVE","「SUZUKA」MV衣装(野外)"],
-    ["2025","13th Single ひなた坂46 LIVE","「足の小指を箪笥の角にぶつけた」MV衣装(衣装)"],
-    ["2025","13th Single ひなた坂46 LIVE","「足の小指を箪笥の角にぶつけた」MV衣装(私服)"],
-    ["2025","13th Single ひなた坂46 LIVE","「2025年 カレンダー」スタイリング衣装×3"],
-    ["2025","13th Single ひなた坂46 LIVE","ニットベストコーデ"],
-    ["2025","Love yourself! 初回仕様限定盤","メンバー生写真"],
-    ["2025","五期生「おもてなし会」","2025年 浴衣"],
-    ["2025","五期生「おもてなし会」","「ひなたフェス2024」オレンジ衣装"],
-    ["2025","五期生「おもてなし会」","2024年 夏フェス衣装"],
-    ["2025","HINATAZAKA46 OFFICIAL GOODS","シャツコーデ"],
-    ["2025","HINATAZAKA46 OFFICIAL GOODS","「四期生ライブ」MV衣装"],
-    ["2025","Love yourself!","「Love yourself!」ジャケット写真衣装"],
-    ["2025","Love yourself!","「Love yourself!」MV衣装"],
-    ["2025","Love yourself!","「Love yourself!」MVスタイリング衣装"],
-    ["2025","Love yourself!","「海風とわがまま」MV衣装"],
-    ["2025","Love yourself!","「海風とわがまま」MVスタイリング衣装"],
-    ["2025","お願いバッハ！ 初回仕様限定盤","メンバー生写真"],
-    ["2025","ARENA TOUR 2025「MONSTER GROOVE」","BRAND NEW LIVE 2025「OVER THE RAINBOW」ライブ衣装"],
-    ["2025","ARENA TOUR 2025「MONSTER GROOVE」","「君しか勝たん」年末歌唱衣装"],
-    ["2025","ARENA TOUR 2025「MONSTER GROOVE」","2025年 ハロウィン衣装"],
-    ["2025","ARENA TOUR 2025「MONSTER GROOVE」","読書コーデ"],
-    ["2025","ARENA TOUR 2025「MONSTER GROOVE」","14th制服(ミニ生写真)"],
-    ["2025","ARENA TOUR 2025「MONSTER GROOVE」","「Happy Magical Tour 2024」サンタ衣装"],
-    ["2025","ARENA TOUR 2025「MONSTER GROOVE」","2025年 夏フェス衣装"],
-    ["2025","お願いバッハ","「お願いバッハ」ジャケット写真衣装"],
-    ["2025","お願いバッハ","「お願いバッハ」MV衣装"],
-    ["2025","お願いバッハ","「お願いバッハ」MVスタイリング衣装"],
-    ["2025","お願いバッハ","「言葉の限界」MV衣装"],
-    ["2025","2026年 福袋","2026年 振袖"],
-    ["2025","2026年 福袋","黒ドレス衣装"],
-    ["2025","2026年 福袋","2025年発売MV衣装生写真のアザーカット×1（福袋特典）", true],
-    ["2026","クリフハンガー","「クリフハンガー」ジャケット写真衣装"],
-    ["2026","クリフハンガー","「君と生きる」MV衣装(制服)"],
-    ["2026","クリフハンガー","「君と生きる」MV衣装(私服)"],
-    ["2026","松田好花 卒業セレモニー","「2026年 カレンダー」スタイリング衣装"],
-    ["2026","松田好花 卒業セレモニー","「Happy Magical Tour 2024」デニム衣装"],
-    ["2026","クリフハンガー 初回仕様限定盤","メンバー生写真"],
-    ["2026","16th Single ひなた坂46LIVE","16th 制服"],
-    ["2026","16th Single ひなた坂46LIVE","「12th single ひなた坂46 LIVE」衣装"],
-    ["2026","16th Single ひなた坂46LIVE","「13th single ひなた坂46 LIVE」衣装"],
-    ["2026","16th Single ひなた坂46LIVE","2026年 バレンタインコーデ"],
-    ["2026","７回目のひな誕祭","「６回目のひな誕祭」ライブ衣装"],
-    ["2026","７回目のひな誕祭","ARENA TOUR 2025「MONSTER GROOVE」ライブ衣装"],
-    ["2026","７回目のひな誕祭","「JOYFUL LOVE」MV衣装"],
-    ["2026","７回目のひな誕祭","パステルコーデ"],
-    ["2026","日向坂46 OFFICIAL GOODS","横浜DeNAベイスターズユニフォーム"],
-    ["2026","日向坂46 OFFICIAL GOODS","ヴォヤージュコーデ"],
-    ["2026","日向坂46 OFFICIAL GOODS","「Happy Magical Tour 2024」ストライプ衣装"],
-    ["2026","Kind of love 初回仕様限定盤","メンバー生写真"],
-    ["2026","Kind of love","「Kind of love」ジャケット写真衣装"],
-    ["2026","Kind of love","「Empty」MV衣装(背景：無)"],
-    ["2026","Kind of love","「Empty」MV衣装(背景：有)"],
-    ["2026","Kind of love","「16th Single ひなた坂46 LIVE」衣装"],
-    ["2026","五期生 LIVE","BRAND NEW LIVE 2025「OVER THE RAINBOW」オープニング衣装"],
-    ["2026","五期生 LIVE","チュールコーデ"],
-    ["2026","ひなたフェス 2026","2026年 浴衣"],
-    ["2026","ひなたフェス 2026","夏フェスコーデ"],
-    ["2026","ひなたフェス 2026","ひなたフェス2026 ロゴTシャツ"],
-    ["2026","ひなたフェス 2026","「6回目のひな誕祭」オープニング衣装"],
-    ["2026","イチャイチャ虫 初回仕様限定盤","メンバー生写真"],
-    ["2026","18th Single ひなた坂46LIVE","「風にキンモクセイ」MV衣装(衣装)"],
-    ["2026","18th Single ひなた坂46LIVE","「風にキンモクセイ」MV衣装(私服)"],
-    ["2026","18th Single ひなた坂46LIVE","「17th Single ひなた坂46LIVE」衣装"],
-    ["2026","18th Single ひなた坂46LIVE","2026年 ハロウィン"],
-    ["2026","日向坂46 OFFICIAL GOODS","「ひなたフェス2026」浴衣"],
-    ["2026","日向坂46 OFFICIAL GOODS","「ひなたフェス2026」水色衣装"],
-    ["2026","日向坂46 OFFICIAL GOODS","「ひなたフェス2026」期別衣装"],
-    ["2026","イチャイチャ虫","「イチャイチャ虫」ジャケット写真衣装"],
-    ["2026","ひなくり2026","2026年 クリスマス"],
-    ["2026","ひなくり2026","「ひなたフェス2026」オレンジ衣装"],
-    ["2026","ひなくり2026","2026年 イベント衣装"]
-  ],
-  hinano: [
-    ["2025","Love yourself! 初回仕様限定盤","メンバー生写真"],
-    ["2025","五期生「おもてなし会」","五期生お披露目衣装"],
-    ["2025","五期生「おもてなし会」","「ジャーマンアイリス」MV衣装(衣装)"],
-    ["2025","五期生「おもてなし会」","「ジャーマンアイリス」MV衣装(制服)"],
-    ["2025","五期生「おもてなし会」","2025年 浴衣"],
-    ["2025","HINATAZAKA46 OFFICIAL GOODS","どうぶつ着ぐるみ"],
-    ["2025","Love yourself!","「Love yourself!」ジャケット写真衣装"],
-    ["2025","お願いバッハ！ 初回仕様限定盤","メンバー生写真"],
-    ["2025","ARENA TOUR 2025「MONSTER GROOVE」","BRAND NEW LIVE 2025「OVER THE RAINBOW」ライブ衣装"],
-    ["2025","ARENA TOUR 2025「MONSTER GROOVE」","スタイリング衣装"],
-    ["2025","ARENA TOUR 2025「MONSTER GROOVE」","2025年 ハロウィン衣装"],
-    ["2025","ARENA TOUR 2025「MONSTER GROOVE」","読書コーデ"],
-    ["2025","ARENA TOUR 2025「MONSTER GROOVE」","14th制服(ミニ生写真)"],
-    ["2025","ARENA TOUR 2025「MONSTER GROOVE」","「Happy Magical Tour 2024」サンタ衣装"],
-    ["2025","ARENA TOUR 2025「MONSTER GROOVE」","2025年 夏フェス衣装"],
-    ["2025","お願いバッハ","「お願いバッハ」ジャケット写真衣装"],
-    ["2025","新参者 二〇二五 LIVE at THEATER MILANO-Za","「空飛ぶ車」MV衣装(青)"],
-    ["2025","新参者 二〇二五 LIVE at THEATER MILANO-Za","「空飛ぶ車」MV衣装(白)"],
-    ["2025","新参者 二〇二五 LIVE at THEATER MILANO-Za","「おもてなし会」お披露目衣装"],
-    ["2025","新参者 二〇二五 LIVE at THEATER MILANO-Za","「キュン」MV衣装"],
-    ["2025","新参者 二〇二五 LIVE at THEATER MILANO-Za","「ドレミソラシド」MV衣装"],
-    ["2025","2026年 福袋","2026年 振袖"],
-    ["2025","2026年 福袋","黒ドレス衣装"],
-    ["2025","2026年 福袋","2025年発売MV衣装生写真のアザーカット×1（福袋特典）", true],
-    ["2026","クリフハンガー","「クリフハンガー」ジャケット写真衣装"],
-    ["2026","クリフハンガー","「君と生きる」MV衣装(制服)"],
-    ["2026","クリフハンガー","「君と生きる」MV衣装(私服)"],
-    ["2026","クリフハンガー","「好きになるクレッシェンド」MV衣装(ロゴ：有)"],
-    ["2026","クリフハンガー","「好きになるクレッシェンド」MV衣装(ロゴ：無)"],
-    ["2026","松田好花 卒業セレモニー","「2026年 カレンダー」スタイリング衣装"],
-    ["2026","松田好花 卒業セレモニー","「Happy Magical Tour 2024」デニム衣装"],
-    ["2026","松田好花 卒業セレモニー","五期生のぽかぽか写真館"],
-    ["2026","クリフハンガー 初回仕様限定盤","メンバー生写真"],
-    ["2026","16th Single ひなた坂46LIVE","16th 制服"],
-    ["2026","16th Single ひなた坂46LIVE","2026年 バレンタインコーデ"],
-    ["2026","７回目のひな誕祭","「６回目のひな誕祭」ライブ衣装"],
-    ["2026","７回目のひな誕祭","ARENA TOUR 2025「MONSTER GROOVE」ライブ衣装"],
-    ["2026","７回目のひな誕祭","「JOYFUL LOVE」MV衣装"],
-    ["2026","７回目のひな誕祭","パステルコーデ"],
-    ["2026","日向坂46 OFFICIAL GOODS","横浜DeNAベイスターズユニフォーム"],
-    ["2026","日向坂46 OFFICIAL GOODS","ヴォヤージュコーデ"],
-    ["2026","Kind of love 初回仕様限定盤","メンバー生写真"],
-    ["2026","Kind of love","「Kind of love」ジャケット写真衣装"],
-    ["2026","Kind of love","「Empty」MV衣装(背景：無)"],
-    ["2026","Kind of love","「Empty」MV衣装(背景：有)"],
-    ["2026","Kind of love","「円周率」MV衣装"],
-    ["2026","Kind of love","「16th Single ひなた坂46 LIVE」衣装"],
-    ["2026","五期生 LIVE","「五期生LIVE」キービジュアル"],
-    ["2026","五期生 LIVE","「３回目のひな誕祭」リメイクモザイク衣装"],
-    ["2026","五期生 LIVE","「新参者二〇二五」ユニット衣装(青)"],
-    ["2026","五期生 LIVE","「新参者二〇二五」ユニット衣装(黄)"],
-    ["2026","五期生 LIVE","BRAND NEW LIVE 2025「OVER THE RAINBOW」オープニング衣装"],
-    ["2026","五期生 LIVE","チュールコーデ"],
-    ["2026","ひなたフェス 2026","2026年 浴衣"],
-    ["2026","ひなたフェス 2026","夏フェスコーデ"],
-    ["2026","ひなたフェス 2026","ひなたフェス2026 ロゴTシャツ"],
-    ["2026","ひなたフェス 2026","「6回目のひな誕祭」オープニング衣装"],
-    ["2026","イチャイチャ虫 初回仕様限定盤","メンバー生写真"],
-    ["2026","18th Single ひなた坂46LIVE","「風にキンモクセイ」MV衣装(衣装)"],
-    ["2026","18th Single ひなた坂46LIVE","「風にキンモクセイ」MV衣装(私服)"],
-    ["2026","18th Single ひなた坂46LIVE","「17th Single ひなた坂46LIVE」衣装"],
-    ["2026","18th Single ひなた坂46LIVE","「五期生LIVE」衣装"],
-    ["2026","18th Single ひなた坂46LIVE","2026年 ハロウィン"],
-    ["2026","日向坂46 OFFICIAL GOODS","「ひなたフェス2026」浴衣"],
-    ["2026","日向坂46 OFFICIAL GOODS","「ひなたフェス2026」水色衣装"],
-    ["2026","イチャイチャ虫","「イチャイチャ虫」ジャケット写真衣装"],
-    ["2026","イチャイチャ虫","「それでもいつか」MV衣装"],
-    ["2026","ひなくり2026","2026年 クリスマス"],
-    ["2026","ひなくり2026","「ひなたフェス2026」オレンジ衣装"],
-    ["2026","ひなくり2026","2026年 イベント衣装"]
-  ]
-};
+        // ==========================================
+        // 1. 初期マスターデータ（Wordファイル全記録・○はリセット済）
+        // ==========================================
+        const INITIAL_DATA = {
+            kirari: [
+                ["2022", "月と星が踊るMidnight 初回仕様限定盤", "メンバー生写真"],
+                ["2023", "One choice 初回仕様限定盤", "メンバー生写真"],
+                ["2023", "四期生「おもてなし会」", "「ブルーベリー&ラズベリー」MV衣装"],
+                ["2023", "四期生「おもてなし会」", "「ブルーベリー&ラズベリー」MV制服"],
+                ["2023", "四期生「おもてなし会」", "8th制服"],
+                ["2023", "四期生「おもてなし会」", "2023年 四期生振袖衣装"],
+                ["2023", "4回目のひな誕祭", "9th制服"],
+                ["2023", "4回目のひな誕祭", "オーディション制服"],
+                ["2023", "4回目のひな誕祭", "花柄コーデ"],
+                ["2023", "One choice", "「シーラカンス」MV衣装(青)"],
+                ["2023", "One choice", "「シーラカンス」MV衣装(白)"],
+                ["2023", "影山優佳卒業セレモニー", "「シーラカンス」MV制服"],
+                ["2023", "Am I ready? 初回仕様限定盤", "メンバー生写真"],
+                ["2023", "Happy Train Tour 2023①", "「4回目のひな誕祭」オープニング青衣装"],
+                ["2023", "Happy Train Tour 2023①", "「青春の馬」ブルーグラデーション衣装"],
+                ["2023", "Happy Train Tour 2023①", "2023年 浴衣衣装"],
+                ["2023", "Am I ready?", "「Am I ready?」ジャケット写真衣装"],
+                ["2023", "Am I ready?", "「見たことない魔物」MV制服"],
+                ["2023", "Am I ready?", "2023年 ハロウィン衣装"],
+                ["2023", "<新参者 LIVE at THEATER MILANO-Za>", "「キュン」MV衣装"],
+                ["2023", "<新参者 LIVE at THEATER MILANO-Za>", "2023年 読書コーデ"],
+                ["2023", "<脈打つ感情 初回仕様限定盤>", "メンバー生写真"],
+                ["2023", "Happy Train Tour 2023②", "ネイビーサンタ衣装"],
+                ["2023", "2024年新春福袋", "2024年 振袖衣装"],
+                ["2023", "2024年新春福袋", "どうぶつ着ぐるみ"],
+                ["2024", "日向坂46 OFFICIAL GOODS", "「脈打つ感情」ジャケット写真衣装"],
+                ["2024", "日向坂46 OFFICIAL GOODS", "2024年 秋冬私服コーデ"],
+                ["2024", "5回目のひな誕祭", "「４回目のひな誕祭」黄色衣装"],
+                ["2024", "5回目のひな誕祭", "2023年 年末歌唱衣装"],
+                ["2024", "5回目のひな誕祭", "2024年 春私服コーデ"],
+                ["2024", "君はハニーデュー 初回仕様限定盤", "メンバー生写真"],
+                ["2024", "君はハニーデュー", "「君はハニーデュー」ジャケット写真衣装"],
+                ["2024", "君はハニーデュー", "「雨が降ったって」MV衣装(帽子：無)"],
+                ["2024", "君はハニーデュー", "「雨が降ったって」MV衣装(帽子：有)"],
+                ["2024", "11th Single ひなた坂46 LIVE", "「錆びつかない剣を持て！」MV衣装(青)"],
+                ["2024", "11th Single ひなた坂46 LIVE", "「錆びつかない剣を持て！」MV衣装(黄)"],
+                ["2024", "11th Single ひなた坂46 LIVE", "「僕なんか」歌唱衣装"],
+                ["2024", "11th Single ひなた坂46 LIVE", "Tシャツコーデ"],
+                ["2024", "四期生ライブ", "けやき坂46 1stアルバム制服"],
+                ["2024", "四期生ライブ", "「ひなくり2022」探検隊衣装"],
+                ["2024", "四期生ライブ", "「恋は逃げ足が速い」MV衣装"],
+                ["2024", "四期生ライブ", "「Happy Smile Tour 2022」オープニング衣装"],
+                ["2024", "ひなたフェス2024", "2024年 浴衣"],
+                ["2024", "ひなたフェス2024", "「キツネ」歌唱衣装"],
+                ["2024", "ひなたフェス2024", "「W-KEYAKI FES. 2022」カラフル衣装"],
+                ["2024", "絶対的第六感 初回仕様限定盤", "メンバー生写真"],
+                ["2024", "12th Single ひなた坂46 LIVE", "「君を覚えてない」MV衣装(野外)"],
+                ["2024", "12th Single ひなた坂46 LIVE", "「君を覚えてない」MV衣装(室内)"],
+                ["2024", "12th Single ひなた坂46 LIVE", "2024年 ハロウィン衣装"],
+                ["2024", "絶対的第六感", "「絶対的第六感」ジャケット写真衣装"],
+                ["2024", "絶対的第六感", "2024年 夏フェス衣装"],
+                ["2024", "絶対的第六感", "日向坂46 空色ジャージ"],
+                ["2024", "Happy Magical Tour 2024", "「Happy Train Tour 2023」ライブ衣装"],
+                ["2024", "Happy Magical Tour 2024", "「11th Single ひなた坂46 LIVE」ライブ衣装"],
+                ["2024", "Happy Magical Tour 2024", "ロングニットワンピース"],
+                ["2024", "Happy Magical Tour 2024", "「夕日Dance」MV衣装(制服)"],
+                ["2024", "Happy Magical Tour 2024", "「夕日Dance」MV衣装(衣装)"],
+                ["2024", "丹生明里 卒業セレモニー", "「ドレミソラシド」MV衣装"],
+                ["2024", "丹生明里 卒業セレモニー", "「ひなくり2022」ライブ衣装"],
+                ["2024", "Happy Train Tour 2024 東京ドーム公演記念", "「Happy Train Tour 2023」サンタ衣装"],
+                ["2024", "Happy Train Tour 2024 東京ドーム公演記念", "12th制服"],
+                ["2024", "Happy Train Tour 2024 東京ドーム公演記念", "「３回目のひな誕祭」リメイクモザイク衣装"],
+                ["2024", "Happy Train Tour 2024 東京ドーム公演記念", "ねこみみコーデ"],
+                ["2024", "Happy Train Tour 2024 東京ドーム公演記念", "「卒業写真だけが知ってる」東京ドーム限定×1", true],
+                ["2024", "2025年新春福袋", "2025年 振袖"],
+                ["2024", "2025年新春福袋", "2024年 夏フェス衣装"],
+                ["2024", "2025年新春福袋", "巫女"],
+                ["2024", "2025年新春福袋", "「ドレミソラシド」MV衣装×1（福袋特典）", true],
+                ["2025", "東村芽依 卒業セレモニー", "「ひなたフェス2024」花柄衣装"],
+                ["2025", "東村芽依 卒業セレモニー", "ホワイトコーデ"],
+                ["2025", "卒業写真だけが知ってる 初回仕様限定盤", "メンバー生写真"],
+                ["2025", "6回目のひな誕祭", "「Happy Magical Tour 2024」オープニング衣装"],
+                ["2025", "6回目のひな誕祭", "「卒業写真だけが知ってる」ジャケット写真衣装"],
+                ["2025", "6回目のひな誕祭", "おうちコーデ"],
+                ["2025", "6回目のひな誕祭", "「ひなたフェス2024」花柄衣装(ミニ生写真)"],
+                ["2025", "13th Single ひなた坂46 LIVE", "「SUZUKA」MV衣装(室内)"],
+                ["2025", "13th Single ひなた坂46 LIVE", "「SUZUKA」MV衣装(野外)"],
+                ["2025", "13th Single ひなた坂46 LIVE", "「足の小指を箪笥の角にぶつけた」MV衣装(衣装)"],
+                ["2025", "13th Single ひなた坂46 LIVE", "「足の小指を箪笥の角にぶつけた」MV衣装(私服)"],
+                ["2025", "13th Single ひなた坂46 LIVE", "「2025年 カレンダー」スタイリング衣装×3"],
+                ["2025", "13th Single ひなた坂46 LIVE", "ニットベストコーデ"],
+                ["2025", "Love yourself! 初回仕様限定盤", "メンバー生写真"],
+                ["2025", "五期生「おもてなし会」", "2025年 浴衣"],
+                ["2025", "五期生「おもてなし会」", "「ひなたフェス2024」オレンジ衣装"],
+                ["2025", "五期生「おもてなし会」", "2024年 夏フェス衣装"],
+                ["2025", "HINATAZAKA46 OFFICIAL GOODS", "シャツコーデ"],
+                ["2025", "HINATAZAKA46 OFFICIAL GOODS", "「四期生ライブ」MV衣装"],
+                ["2025", "Love yourself!", "「Love yourself!」ジャケット写真衣装"],
+                ["2025", "Love yourself!", "「Love yourself!」MV衣装"],
+                ["2025", "Love yourself!", "「Love yourself!」MVスタイリング衣装"],
+                ["2025", "Love yourself!", "「海風とわがまま」MV衣装"],
+                ["2025", "Love yourself!", "「海風とわがまま」MVスタイリング衣装"],
+                ["2025", "お願いバッハ！ 初回仕様限定盤", "メンバー生写真"],
+                ["2025", "ARENA TOUR 2025「MONSTER GROOVE」", "BRAND NEW LIVE 2025「OVER THE RAINBOW」ライブ衣装"],
+                ["2025", "ARENA TOUR 2025「MONSTER GROOVE」", "「君しか勝たん」年末歌唱衣装"],
+                ["2025", "ARENA TOUR 2025「MONSTER GROOVE」", "2025年 ハロウィン衣装"],
+                ["2025", "ARENA TOUR 2025「MONSTER GROOVE」", "読書コーデ"],
+                ["2025", "ARENA TOUR 2025「MONSTER GROOVE」", "14th制服(ミニ生写真)"],
+                ["2025", "ARENA TOUR 2025「MONSTER GROOVE」", "「Happy Magical Tour 2024」サンタ衣装"],
+                ["2025", "ARENA TOUR 2025「MONSTER GROOVE」", "2025年 夏フェス衣装"],
+                ["2025", "お願いバッハ", "「お願いバッハ」ジャケット写真衣装"],
+                ["2025", "お願いバッハ", "「お願いバッハ」MV衣装"],
+                ["2025", "お願いバッハ", "「お願いバッハ」MVスタイリング衣装"],
+                ["2025", "お願いバッハ", "「言葉の限界」MV衣装"],
+                ["2025", "2026年 福袋", "2026年 振袖"],
+                ["2025", "2026年 福袋", "黒ドレス衣装"],
+                ["2025", "2026年 福袋", "2025年に発売したMV衣装生写真のアザーカット×1（福袋特典）", true],
+                ["2026", "クリフハンガー", "「クリフハンガー」ジャケット写真衣装"],
+                ["2026", "クリフハンガー", "「君と生きる」MV衣装(制服)"],
+                ["2026", "クリフハンガー", "「君と生きる」MV衣装(私服)"],
+                ["2026", "松田好花 卒業セレモニー", "「2026年 カレンダー」スタイリング衣装"],
+                ["2026", "松田好花 卒業セレモニー", "「Happy Magical Tour 2024」デニム衣装"],
+                ["2026", "クリフハンガー 初回仕様限定盤", "メンバー生写真"],
+                ["2026", "16th Single ひなた坂46LIVE", "16th 制服"],
+                ["2026", "16th Single ひなた坂46LIVE", "「12th single ひなた坂46 LIVE」衣装"],
+                ["2026", "16th Single ひなた坂46LIVE", "「13th single ひなた坂46 LIVE」衣装"],
+                ["2026", "16th Single ひなた坂46LIVE", "2026年 バレンタインコーデ"],
+                ["2026", "７回目のひな誕祭", "「６回目のひな誕祭」ライブ衣装"],
+                ["2026", "７回目のひな誕祭", "ARENA TOUR 2025「MONSTER GROOVE」ライブ衣装"],
+                ["2026", "７回目のひな誕祭", "「JOYFUL LOVE」MV衣装"],
+                ["2026", "７回目のひな誕祭", "パステルコーデ"],
+                ["2026", "日向坂46 OFFICIAL GOODS", "横浜DeNAベイスターズユニフォーム"],
+                ["2026", "日向坂46 OFFICIAL GOODS", "ヴォヤージュコーデ"],
+                ["2026", "日向坂46 OFFICIAL GOODS", "「Happy Magical Tour 2024」ストライプ衣装"],
+                ["2026", "Kind of love 初回仕様限定盤", "メンバー生写真"],
+                ["2026", "Kind of love", "「Kind of love」ジャケット写真衣装"],
+                ["2026", "Kind of love", "「Empty」MV衣装(背景：無)"],
+                ["2026", "Kind of love", "「Empty」MV衣装(背景：有)"],
+                ["2026", "Kind of love", "「16th Single ひなた坂46 LIVE」衣装"],
+                ["2026", "五期生 LIVE", "BRAND NEW LIVE 2025「OVER THE RAINBOW」オープニング衣装"],
+                ["2026", "五期生 LIVE", "チュールコーデ"],
+                ["2026", "ひなたフェス 2026", "2026年 浴衣"],
+                ["2026", "ひなたフェス 2026", "夏フェスコーデ"],
+                ["2026", "ひなたフェス 2026", "ひなたフェス2026 ロゴTシャツ"],
+                ["2026", "ひなたフェス 2026", "「6回目のひな誕祭」オープニング衣装"],
+                ["2026", "イチャイチャ虫 初回仕様限定盤", "メンバー生写真"],
+                ["2026", "18th Single ひなた坂46LIVE", "「風にキンモクセイ」MV衣装(衣装)"],
+                ["2026", "18th Single ひなた坂46LIVE", "「風にキンモクセイ」MV衣装(私服)"],
+                ["2026", "18th Single ひなた坂46LIVE", "「17th Single ひなた坂46LIVE」衣装"],
+                ["2026", "18th Single ひなた坂46LIVE", "2026年 ハロウィン"],
+                ["2026", "日向坂46 OFFICIAL GOODS", "「ひなたフェス2026」浴衣"],
+                ["2026", "日向坂46 OFFICIAL GOODS", "「ひなたフェス2026」水色衣装"],
+                ["2026", "日向坂46 OFFICIAL GOODS", "「ひなたフェス2026」期別衣装"],
+                ["2026", "イチャイチャ虫", "「イチャイチャ虫」ジャケット写真衣装"],
+                ["2026", "ひなくり2026", "2026年 クリスマス"],
+                ["2026", "ひなくり2026", "「ひなたフェス2026」オレンジ衣装"],
+                ["2026", "ひなくり2026", "2026年 イベント衣装"]
+            ],
+            hinano: [
+                ["2025", "Love yourself! 初回仕様限定盤", "メンバー生写真"],
+                ["2025", "五期生「おもてなし会」", "五期生お披露目衣装"],
+                ["2025", "五期生「おもてなし会」", "「ジャーマンアイリス」MV衣装(衣装)"],
+                ["2025", "五期生「おもてなし会」", "「ジャーマンアイリス」MV衣装(制服)"],
+                ["2025", "五期生「おもてなし会」", "2025年 浴衣"],
+                ["2025", "HINATAZAKA46 OFFICIAL GOODS", "どうぶつ着ぐるみ"],
+                ["2025", "Love yourself!", "「Love yourself!」ジャケット写真衣装"],
+                ["2025", "お願いバッハ！ 初回仕様限定盤", "メンバー生写真"],
+                ["2025", "ARENA TOUR 2025「MONSTER GROOVE」", "BRAND NEW LIVE 2025「OVER THE RAINBOW」ライブ衣装"],
+                ["2025", "ARENA TOUR 2025「MONSTER GROOVE」", "スタイリング衣装"],
+                ["2025", "ARENA TOUR 2025「MONSTER GROOVE」", "2025年 ハロウィン衣装"],
+                ["2025", "ARENA TOUR 2025「MONSTER GROOVE」", "読書コーデ"],
+                ["2025", "ARENA TOUR 2025「MONSTER GROOVE」", "14th制服(ミニ生写真)"],
+                ["2025", "ARENA TOUR 2025「MONSTER GROOVE」", "「Happy Magical Tour 2024」サンタ衣装"],
+                ["2025", "ARENA TOUR 2025「MONSTER GROOVE」", "2025年 夏フェス衣装"],
+                ["2025", "お願いバッハ", "「お願いバッハ」ジャケット写真衣装"],
+                ["2025", "新参者 二〇二五 LIVE at THEATER MILANO-Za", "「空飛ぶ車」MV衣装(青)"],
+                ["2025", "新参者 二〇二五 LIVE at THEATER MILANO-Za", "「空飛ぶ車」MV衣装(白)"],
+                ["2025", "新参者 二〇二五 LIVE at THEATER MILANO-Za", "「おもてなし会」お披露目衣装"],
+                ["2025", "新参者 二〇二五 LIVE at THEATER MILANO-Za", "「キュン」MV衣装"],
+                ["2025", "新参者 二〇二五 LIVE at THEATER MILANO-Za", "「ドレミソラシド」MV衣装"],
+                ["2025", "2026年 福袋", "2026年 振袖"],
+                ["2025", "2026年 福袋", "黒ドレス衣装"],
+                ["2025", "2026年 福袋", "2025年に発売したMV衣装生写真のアザーカット×1（福袋特典）", true],
+                ["2026", "クリフハンガー", "「クリフハンガー」ジャケット写真衣装"],
+                ["2026", "クリフハンガー", "「君と生きる」MV衣装(制服)"],
+                ["2026", "クリフハンガー", "「君と生きる」MV衣装(私服)"],
+                ["2026", "クリフハンガー", "「好きになるクレッシェンド」MV衣装(ロゴ：有)"],
+                ["2026", "クリフハンガー", "「好きになるクレッシェンド」MV衣装(ロゴ：無)"],
+                ["2026", "松田好花 卒業セレモニー", "「2026年 カレンダー」スタイリング衣装"],
+                ["2026", "松田好花 卒業セレモニー", "「Happy Magical Tour 2024」デニム衣装"],
+                ["2026", "松田好花 卒業セレモニー", "五期生のぽかぽか写真館"],
+                ["2026", "クリフハンガー 初回仕様限定盤", "メンバー生写真"],
+                ["2026", "16th Single ひなた坂46LIVE", "16th 制服"],
+                ["2026", "16th Single ひなた坂46LIVE", "2026年 バレンタインコーデ"],
+                ["2026", "７回目のひな誕祭", "「６回目のひな誕祭」ライブ衣装"],
+                ["2026", "７回目のひな誕祭", "ARENA TOUR 2025「MONSTER GROOVE」ライブ衣装"],
+                ["2026", "７回目のひな誕祭", "「JOYFUL LOVE」MV衣装"],
+                ["2026", "７回目のひな誕祭", "パステルコーデ"],
+                ["2026", "日向坂46 OFFICIAL GOODS", "横浜DeNAベイスターズユニフォーム"],
+                ["2026", "日向坂46 OFFICIAL GOODS", "ヴォヤージュコーデ"],
+                ["2026", "Kind of love 初回仕様限定盤", "メンバー生写真"],
+                ["2026", "Kind of love", "「Kind of love」ジャケット写真衣装"],
+                ["2026", "Kind of love", "「Empty」MV衣装(背景：無)"],
+                ["2026", "Kind of love", "「Empty」MV衣装(背景：有)"],
+                ["2026", "Kind of love", "「円周率」MV衣装"],
+                ["2026", "Kind of love", "「16th Single ひなた坂46 LIVE」衣装"],
+                ["2026", "五期生 LIVE", "「五期生LIVE」キービジュアル"],
+                ["2026", "五期生 LIVE", "「３回目のひな誕祭」リメイクモザイク衣装"],
+                ["2026", "五期生 LIVE", "「新参者二〇二五」ユニット衣装(青)"],
+                ["2026", "五期生 LIVE", "「新参者二〇二五」ユニット衣装(黄)"],
+                ["2026", "五期生 LIVE", "BRAND NEW LIVE 2025「OVER THE RAINBOW」オープニング衣装"],
+                ["2026", "五期生 LIVE", "チュールコーデ"],
+                ["2026", "ひなたフェス 2026", "2026年 浴衣"],
+                ["2026", "ひなたフェス 2026", "夏フェスコーデ"],
+                ["2026", "ひなたフェス 2026", "ひなたフェス2026 ロゴTシャツ"],
+                ["2026", "ひなたフェス 2026", "「6回目のひな誕祭」オープニング衣装"],
+                ["2026", "イチャイチャ虫 初回仕様限定盤", "メンバー生写真"],
+                ["2026", "18th Single ひなた坂46LIVE", "「風にキンモクセイ」MV衣装(衣装)"],
+                ["2026", "18th Single ひなた坂46LIVE", "「風にキンモクセイ」MV衣装(私服)"],
+                ["2026", "18th Single ひなた坂46LIVE", "「17th Single ひなた坂46LIVE」衣装"],
+                ["2026", "18th Single ひなた坂46LIVE", "「五期生LIVE」衣装"],
+                ["2026", "18th Single ひなた坂46LIVE", "2026年 ハロウィン"],
+                ["2026", "日向坂46 OFFICIAL GOODS", "「ひなたフェス2026」浴衣"],
+                ["2026", "日向坂46 OFFICIAL GOODS", "「ひなたフェス2026」水色衣装"],
+                ["2026", "イチャイチャ虫", "「イチャイチャ虫」ジャケット写真衣装"],
+                ["2026", "イチャイチャ虫", "「それでもいつか」MV衣装"],
+                ["2026", "ひなくり2026", "2026年 クリスマス"],
+                ["2026", "ひなくり2026", "「ひなたフェス2026」オレンジ衣装"],
+                ["2026", "ひなくり2026", "2026年 イベント衣装"]
+            ]
+        };
 
-const CUT_NAMES = [
-  { key: "full", label: "全身" },
-  { key: "waist", label: "ウエスト" },
-  { key: "up", label: "アップ" },
-  { key: "sit", label: "座り" }
-];
+        // ==========================================
+        // 2. IndexedDB データベース管理
+        // ==========================================
+        const DB_NAME = "HinataPhotoManagerDB_v2";
+        const DB_VERSION = 1;
+        let db = null;
 
-// ==========================================
-// 2. IndexedDB データベース管理（大容量写真保存対応）
-// ==========================================
-const DB_NAME = "HinataPhotoManagerDB";
-const DB_VERSION = 1;
-let db;
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                try {
+                    const req = indexedDB.open(DB_NAME, DB_VERSION);
+                    req.onupgradeneeded = (e) => {
+                        const database = e.target.result;
+                        if (!database.objectStoreNames.contains("appState")) {
+                            database.createObjectStore("appState");
+                        }
+                    };
+                    req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+                    req.onerror = (e) => reject(e);
+                } catch (err) {
+                    reject(err);
+                }
+            });
+        }
 
-function initDB() {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, DB_VERSION);
-    req.onupgradeneeded = (e) => {
-      const database = e.target.result;
-      if (!database.objectStoreNames.contains("appState")) {
-        database.createObjectStore("appState");
-      }
-    };
-    req.onsuccess = (e) => {
-      db = e.target.result;
-      resolve(db);
-    };
-    req.onerror = (e) => reject(e);
-  });
-}
+        function saveStateToDB(state) {
+            if (!db) return Promise.resolve();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction("appState", "readwrite");
+                tx.objectStore("appState").put(state, "mainData");
+                tx.oncomplete = () => resolve();
+                tx.onerror = (e) => reject(e);
+            });
+        }
 
-function saveStateToDB(state) {
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction("appState", "readwrite");
-    tx.objectStore("appState").put(state, "mainData");
-    tx.oncomplete = () => resolve();
-    tx.onerror = (e) => reject(e);
-  });
-}
+        function loadStateFromDB() {
+            if (!db) return Promise.resolve(null);
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction("appState", "readonly");
+                const req = tx.objectStore("appState").get("mainData");
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = (e) => reject(e);
+            });
+        }
 
-function loadStateFromDB() {
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction("appState", "readonly");
-    const req = tx.objectStore("appState").get("mainData");
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = (e) => reject(e);
-  });
-}
+        // ==========================================
+        // 3. データ初期化・マイグレーション
+        // ==========================================
+        const LEGACY_KEY_MAP = {
+            full: "全身",
+            waist: "ウエスト",
+            up: "アップ",
+            sit: "座り",
+            single: "限定カット"
+        };
 
-// ==========================================
-// 3. アプリ状態とロジック
-// ==========================================
-let appState = null;
-let currentMember = "kirari";
-let currentFilter = "all";
-let editingTarget = null; // { itemId, cutKey }
+        function buildDefaultState() {
+            const result = { kirari: [], hinano: [] };
+            ["kirari", "hinano"].forEach(member => {
+                result[member] = INITIAL_DATA[member].map((row, idx) => {
+                    const isSingle = !!row[3];
+                    const labels = isSingle ? ["限定カット"] : ["全身", "ウエスト", "アップ", "座り"];
+                    return {
+                        id: `${member}_${idx}`,
+                        year: row[0],
+                        event: row[1],
+                        title: row[2],
+                        cutList: labels.map(label => ({ label, owned: false, photo: null }))
+                    };
+                });
+            });
+            return result;
+        }
 
-function buildDefaultState() {
-  const result = { kirari: [], hinano: [] };
-  ["kirari", "hinano"].forEach(member => {
-    result[member] = INITIAL_DATA[member].map((row, idx) => {
-      const isSingle = !!row[3];
-      const cuts = isSingle
-        ? { single: { owned: false, photo: null } }
-        : {
-            full: { owned: false, photo: null },
-            waist: { owned: false, photo: null },
-            up: { owned: false, photo: null },
-            sit: { owned: false, photo: null }
-          };
-      return {
-        id: `${member}_${idx}`,
-        year: row[0],
-        event: row[1],
-        title: row[2],
-        isSingle,
-        cuts
-      };
-    });
-  });
-  return result;
-}
+        function migrateIfNeeded(state) {
+            ["kirari", "hinano"].forEach(member => {
+                if (!Array.isArray(state[member])) state[member] = [];
+                state[member] = state[member].map(item => {
+                    if (Array.isArray(item.cutList)) return item;
+                    const cutList = [];
+                    if (item.cuts) {
+                        Object.keys(item.cuts).forEach(k => {
+                            const label = LEGACY_KEY_MAP[k] || k;
+                            cutList.push({
+                                label,
+                                owned: !!item.cuts[k].owned,
+                                photo: item.cuts[k].photo || null
+                            });
+                        });
+                    }
+                    return {
+                        id: item.id,
+                        year: item.year,
+                        event: item.event,
+                        title: item.title,
+                        cutList
+                    };
+                });
+            });
+            return state;
+        }
 
-async function boot() {
-  await initDB();
-  const saved = await loadStateFromDB();
-  if (saved && saved.kirari && saved.hinano) {
-    appState = saved;
-  } else {
-    appState = buildDefaultState();
-    await saveStateToDB(appState);
-  }
-  renderList();
-}
+        // ==========================================
+        // 4. アプリ状態・描画・並び替えロジック
+        // ==========================================
+        let appState = buildDefaultState(); // 初期状態から必ずデータを保持
+        let currentMember = "kirari";
+        let currentFilter = "all";
+        let editingCutTarget = null;
+        let editingFormItemId = null;
 
-function switchMember(member) {
-  currentMember = member;
-  document.getElementById("tab-kirari").classList.toggle("active", member === "kirari");
-  document.getElementById("tab-hinano").classList.toggle("active", member === "hinano");
-  renderList();
-}
+        async function boot() {
+            renderList(); // まず初期データを即描画（万が一DB遅延があっても空にならない）
+            try {
+                await initDB();
+                const saved = await loadStateFromDB();
+                if (saved && Array.isArray(saved.kirari) && Array.isArray(saved.hinano) && (saved.kirari.length > 0 || saved.hinano.length > 0)) {
+                    appState = migrateIfNeeded(saved);
+                    await saveStateToDB(appState);
+                } else {
+                    appState = buildDefaultState();
+                    await saveStateToDB(appState);
+                }
+                renderList();
+            } catch (e) {
+                console.error("DB初期化エラー:", e);
+            }
+        }
 
-function setFilter(filter, btn) {
-  currentFilter = filter;
-  document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
-  btn.classList.add("active");
-  renderList();
-}
+        // ヘッダーの「初期読込」ボタン用
+        async function resetToInitialList() {
+            if (!confirm("Wordファイルの初期生写真リスト（竹内希来里・蔵盛妃那乃）を最初から読み込み直しますか？\n（※現在のチェックや追加データは初期状態に戻ります）")) {
+                return;
+            }
+            appState = buildDefaultState();
+            await saveStateToDB(appState);
+            renderList();
+            alert("初期生写真リストを読み込みました！");
+        }
 
-function renderList() {
-  const container = document.getElementById("listContainer");
-  const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
-  const items = appState[currentMember];
+        function switchMember(member) {
+            currentMember = member;
+            document.getElementById("tab-kirari").classList.toggle("active", member === "kirari");
+            document.getElementById("tab-hinano").classList.toggle("active", member === "hinano");
+            renderList();
+        }
 
-  // 全体統計の計算
-  let totalCuts = 0;
-  let ownedCuts = 0;
-  items.forEach(item => {
-    const keys = Object.keys(item.cuts);
-    totalCuts += keys.length;
-    keys.forEach(k => { if (item.cuts[k].owned) ownedCuts++; });
-  });
+        function setFilter(filter, btn) {
+            currentFilter = filter;
+            document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+            btn.classList.add("active");
+            renderList();
+        }
 
-  const pct = totalCuts > 0 ? Math.round((ownedCuts / totalCuts) * 1000) / 10 : 0;
-  document.getElementById("stats-text").textContent = `所持: ${ownedCuts} / ${totalCuts} 枚`;
-  document.getElementById("stats-percent").textContent = `${pct}%`;
-  document.getElementById("progress-fill").style.width = `${pct}%`;
+        function renderList() {
+            const container = document.getElementById("listContainer");
+            const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+            const items = appState[currentMember] || [];
 
-  // フィルタリング
-  const filtered = items.filter(item => {
-    const matchText = !keyword ||
-      item.year.toLowerCase().includes(keyword) ||
-      item.event.toLowerCase().includes(keyword) ||
-      item.title.toLowerCase().includes(keyword);
-    if (!matchText) return false;
+            // 全体統計の計算
+            let totalCuts = 0;
+            let ownedCuts = 0;
+            items.forEach(item => {
+                totalCuts += item.cutList.length;
+                item.cutList.forEach(c => { if (c.owned) ownedCuts++; });
+            });
 
-    const cutValues = Object.values(item.cuts);
-    const ownedCount = cutValues.filter(c => c.owned).length;
-    const hasPhoto = cutValues.some(c => !!c.photo);
+            const pct = totalCuts > 0 ? Math.round((ownedCuts / totalCuts) * 1000) / 10 : 0;
+            document.getElementById("stats-text").textContent = `所持: ${ownedCuts} / ${totalCuts} 枚`;
+            document.getElementById("stats-percent").textContent = `${pct}%`;
+            document.getElementById("progress-fill").style.width = `${pct}%`;
 
-    if (currentFilter === "unowned") return ownedCount < cutValues.length;
-    if (currentFilter === "partial") return ownedCount > 0 && ownedCount < cutValues.length;
-    if (currentFilter === "comp") return ownedCount === cutValues.length;
-    if (currentFilter === "hasPhoto") return hasPhoto;
-    return true;
-  });
+            if (items.length === 0) {
+                container.innerHTML = `
+          <div class="empty-box">
+            <p style="margin-bottom:12px;">表示する生写真データがありません。</p>
+            <button class="btn btn-primary" style="max-width:240px;" onclick="resetToInitialList()">初期リストを読み込む</button>
+          </div>
+        `;
+                return;
+            }
 
-  container.innerHTML = filtered.map(item => {
-    const cutKeys = Object.keys(item.cuts);
-    const isComp = cutKeys.every(k => item.cuts[k].owned);
-    const cutDefs = item.isSingle ? [{ key: "single", label: "限定カット" }] : CUT_NAMES;
+            // フィルタリング
+            const filtered = items.filter(item => {
+                const matchText = !keyword ||
+                    item.year.toLowerCase().includes(keyword) ||
+                    item.event.toLowerCase().includes(keyword) ||
+                    item.title.toLowerCase().includes(keyword);
+                if (!matchText) return false;
 
-    const buttonsHtml = cutDefs.map(c => {
-      const data = item.cuts[c.key];
-      const thumbHtml = data.photo
-        ? `<img src="${data.photo}" class="cut-thumb" alt="${c.label}">`
-        : `<span class="cut-status">${data.owned ? "所持" : "未所持"}</span>`;
-      return `
-        <button class="cut-btn ${data.owned ? "owned" : ""}" onclick="openCutModal('${item.id}', '${c.key}')">
-          <span class="cut-label">${c.label}</span>
-          ${thumbHtml}
-        </button>
-      `;
-    }).join("");
+                const total = item.cutList.length;
+                const ownedCount = item.cutList.filter(c => c.owned).length;
+                const hasPhoto = item.cutList.some(c => !!c.photo);
 
-    return `
-      <div class="photo-card ${isComp ? "comp" : ""}">
-        <div class="card-meta">
-          <span>${escapeHtml(item.year)} / ${escapeHtml(item.event)}</span>
-          ${isComp ? `<span class="comp-badge">COMP!</span>` : ""}
-        </div>
-        <h2 class="card-title">${escapeHtml(item.title)}</h2>
-        <div class="cuts-grid ${item.isSingle ? "single-cut" : ""}">
-          ${buttonsHtml}
-        </div>
-      </div>
-    `;
-  }).join("");
-}
+                if (currentFilter === "unowned") return ownedCount < total;
+                if (currentFilter === "partial") return ownedCount > 0 && ownedCount < total;
+                if (currentFilter === "comp") return total > 0 && ownedCount === total;
+                if (currentFilter === "hasPhoto") return hasPhoto;
+                return true;
+            });
 
-// ==========================================
-// 4. カット編集・写真圧縮保存モーダル
-// ==========================================
-function openCutModal(itemId, cutKey) {
-  editingTarget = { itemId, cutKey };
-  const item = appState[currentMember].find(i => i.id === itemId);
-  const cutData = item.cuts[cutKey];
-  const cutLabel = cutKey === "single" ? "限定カット" : CUT_NAMES.find(c => c.key === cutKey).label;
+            const isFiltered = keyword !== "" || currentFilter !== "all";
 
-  document.getElementById("modalTitle").textContent = `${item.title}（${cutLabel}）`;
-  document.getElementById("modalSub").textContent = `${item.year} / ${item.event}`;
-  updateModalUI(cutData);
+            container.innerHTML = filtered.map(item => {
+                const realIndex = items.findIndex(i => i.id === item.id);
+                const isComp = item.cutList.length > 0 && item.cutList.every(c => c.owned);
+                const count = item.cutList.length;
+                const gridClass = count <= 4 ? `cols-${Math.max(1, count)}` : "cols-many";
 
-  document.getElementById("cutModal").classList.add("open");
-}
+                const buttonsHtml = item.cutList.map((c, cIdx) => {
+                    const thumbHtml = c.photo
+                        ? `<img src="${c.photo}" class="cut-thumb" alt="${escapeHtml(c.label)}">`
+                        : `<span class="cut-status">${c.owned ? "所持" : "未所持"}</span>`;
+                    return `
+            <button class="cut-btn ${c.owned ? "owned" : ""}" onclick="openCutModal('${item.id}', ${cIdx})">
+              <span class="cut-label">${escapeHtml(c.label)}</span>
+              ${thumbHtml}
+            </button>
+          `;
+                }).join("");
 
-function updateModalUI(cutData) {
-  const toggleBtn = document.getElementById("toggleOwnedBtn");
-  toggleBtn.textContent = cutData.owned ? "✔ 所持中（タップで未所持に戻す）" : "＋ 所持済みにチェックする";
-  toggleBtn.className = cutData.owned ? "btn btn-outline" : "btn btn-owned";
+                const sortButtons = isFiltered ? "" : `
+          <button class="tool-btn" onclick="moveItemStep('${item.id}', -1)" ${realIndex === 0 ? "disabled" : ""} title="上へ">▲</button>
+          <button class="tool-btn" onclick="moveItemStep('${item.id}', 1)" ${realIndex === items.length - 1 ? "disabled" : ""} title="下へ">▼</button>
+        `;
 
-  const previewArea = document.getElementById("previewArea");
-  const delBtn = document.getElementById("deletePhotoBtn");
+                return `
+          <div class="photo-card ${isComp ? "comp" : ""}">
+            <div class="card-header">
+              <div class="card-meta">
+                ${isComp ? `<span class="comp-badge">COMP!</span>` : ""}
+                <span>${escapeHtml(item.year)} / ${escapeHtml(item.event)}</span>
+              </div>
+              <div class="card-tools">
+                ${sortButtons}
+                <button class="tool-btn" onclick="openFormModal('${item.id}')">✏️ 編集</button>
+              </div>
+            </div>
+            <h2 class="card-title">${escapeHtml(item.title)}</h2>
+            <div class="cuts-grid ${gridClass}">
+              ${buttonsHtml}
+            </div>
+          </div>
+        `;
+            }).join("");
+        }
 
-  if (cutData.photo) {
-    previewArea.innerHTML = `<img src="${cutData.photo}" alt="登録生写真">`;
-    delBtn.style.display = "block";
-  } else {
-    previewArea.innerHTML = `<span style="color:#94a3b8; font-size:0.85rem;">写真は未登録です</span>`;
-    delBtn.style.display = "none";
-  }
-}
+        async function moveItemStep(itemId, delta) {
+            const list = appState[currentMember];
+            const idx = list.findIndex(i => i.id === itemId);
+            const targetIdx = idx + delta;
+            if (idx < 0 || targetIdx < 0 || targetIdx >= list.length) return;
 
-async function toggleOwnedState() {
-  const { itemId, cutKey } = editingTarget;
-  const item = appState[currentMember].find(i => i.id === itemId);
-  item.cuts[cutKey].owned = !item.cuts[cutKey].owned;
-  await saveStateToDB(appState);
-  updateModalUI(item.cuts[cutKey]);
-  renderList();
-}
+            const [moved] = list.splice(idx, 1);
+            list.splice(targetIdx, 0, moved);
+            await saveStateToDB(appState);
+            renderList();
+        }
 
-// スマホ容量を圧迫しないよう自動リサイズ（長辺800px）して保存
-function handleImageUpload(event) {
-  const file = event.target.files[0];
-  if (!file) return;
+        async function moveItemEdge(direction) {
+            if (!editingFormItemId) return;
+            const list = appState[currentMember];
+            const idx = list.findIndex(i => i.id === editingFormItemId);
+            if (idx < 0) return;
 
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    const img = new Image();
-    img.onload = async () => {
-      const canvas = document.createElement("canvas");
-      const MAX_SIZE = 800;
-      let w = img.width;
-      let h = img.height;
-      if (w > h && w > MAX_SIZE) {
-        h = Math.round(h * (MAX_SIZE / w));
-        w = MAX_SIZE;
-      } else if (h >= w && h > MAX_SIZE) {
-        w = Math.round(w * (MAX_SIZE / h));
-        h = MAX_SIZE;
-      }
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, w, h);
+            const [moved] = list.splice(idx, 1);
+            if (direction === "top") list.unshift(moved);
+            else list.push(moved);
 
-      const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
-      const { itemId, cutKey } = editingTarget;
-      const item = appState[currentMember].find(i => i.id === itemId);
-      item.cuts[cutKey].photo = compressedDataUrl;
-      item.cuts[cutKey].owned = true; // 写真を登録したら自動的に所持済みにする
+            await saveStateToDB(appState);
+            closeModal("formModal");
+            renderList();
+        }
 
-      await saveStateToDB(appState);
-      updateModalUI(item.cuts[cutKey]);
-      renderList();
-      event.target.value = "";
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
+        // ==========================================
+        // 5. 衣装の追加・編集・削除モーダル
+        // ==========================================
+        const PRESET_CUTS = ["全身", "ウエスト", "アップ", "座り", "限定カット"];
 
-async function removePhoto() {
-  const { itemId, cutKey } = editingTarget;
-  const item = appState[currentMember].find(i => i.id === itemId);
-  item.cuts[cutKey].photo = null;
-  await saveStateToDB(appState);
-  updateModalUI(item.cuts[cutKey]);
-  renderList();
-}
+        function openFormModal(itemId) {
+            editingFormItemId = itemId;
+            const checkboxes = document.querySelectorAll("#cutPresetGrid input[type='checkbox']");
+            checkboxes.forEach(cb => { cb.checked = false; });
+            document.getElementById("formCustomCuts").value = "";
 
-// ==========================================
-// 5. 新規衣装追加 & バックアップ機能
-// ==========================================
-function openAddModal() {
-  document.getElementById("addModal").classList.add("open");
-}
+            if (itemId) {
+                const item = appState[currentMember].find(i => i.id === itemId);
+                document.getElementById("formModalTitle").textContent = "生写真情報の編集";
+                document.getElementById("formYear").value = item.year;
+                document.getElementById("formEvent").value = item.event;
+                document.getElementById("formName").value = item.title;
 
-async function addNewItem() {
-  const year = document.getElementById("newYear").value.trim() || "2026";
-  const event = document.getElementById("newEvent").value.trim() || "新規イベント";
-  const title = document.getElementById("newName").value.trim();
-  const type = document.getElementById("newType").value;
+                const customList = [];
+                item.cutList.forEach(c => {
+                    if (PRESET_CUTS.includes(c.label)) {
+                        const cb = Array.from(checkboxes).find(el => el.value === c.label);
+                        if (cb) cb.checked = true;
+                    } else {
+                        customList.push(c.label);
+                    }
+                });
+                document.getElementById("formCustomCuts").value = customList.join(", ");
+                document.getElementById("editOnlyTools").style.display = "block";
+                document.getElementById("deleteItemBtn").style.display = "block";
+            } else {
+                document.getElementById("formModalTitle").textContent = "新しい生写真をリストに追加";
+                document.getElementById("formYear").value = new Date().getFullYear().toString();
+                document.getElementById("formEvent").value = "";
+                document.getElementById("formName").value = "";
+                ["全身", "ウエスト", "アップ", "座り"].forEach(val => {
+                    const cb = Array.from(checkboxes).find(el => el.value === val);
+                    if (cb) cb.checked = true;
+                });
+                document.getElementById("editOnlyTools").style.display = "none";
+                document.getElementById("deleteItemBtn").style.display = "none";
+            }
 
-  if (!title) {
-    alert("衣装名を入力してください");
-    return;
-  }
+            document.getElementById("formModal").classList.add("open");
+        }
 
-  const isSingle = type === "1cut";
-  const cuts = isSingle
-    ? { single: { owned: false, photo: null } }
-    : {
-        full: { owned: false, photo: null },
-        waist: { owned: false, photo: null },
-        up: { owned: false, photo: null },
-        sit: { owned: false, photo: null }
-      };
+        async function saveFormItem() {
+            const year = document.getElementById("formYear").value.trim() || "2026";
+            const event = document.getElementById("formEvent").value.trim() || "未設定";
+            const title = document.getElementById("formName").value.trim();
 
-  appState[currentMember].push({
-    id: `${currentMember}_${Date.now()}`,
-    year, event, title, isSingle, cuts
-  });
+            if (!title) {
+                alert("生写真タイトル（衣装名）を入力してください。");
+                return;
+            }
 
-  await saveStateToDB(appState);
-  document.getElementById("newName").value = "";
-  closeModal("addModal");
-  renderList();
-}
+            const selectedLabels = [];
+            document.querySelectorAll("#cutPresetGrid input[type='checkbox']:checked").forEach(cb => {
+                selectedLabels.push(cb.value);
+            });
 
-function exportBackup() {
-  const json = JSON.stringify(appState);
-  const blob = new Blob([json], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  const dateStr = new Date().toISOString().slice(0, 10);
-  a.href = url;
-  a.download = `生写真バックアップ_${dateStr}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
+            const customRaw = document.getElementById("formCustomCuts").value.trim();
+            if (customRaw) {
+                customRaw.split(/[,、，]/).map(s => s.trim()).filter(Boolean).forEach(lbl => {
+                    if (!selectedLabels.includes(lbl)) selectedLabels.push(lbl);
+                });
+            }
 
-function importBackup(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = async (e) => {
-    try {
-      const parsed = JSON.parse(e.target.result);
-      if (parsed.kirari && parsed.hinano) {
-        appState = parsed;
-        await saveStateToDB(appState);
-        renderList();
-        alert("バックアップから復元しました！");
-      } else {
-        alert("正しいバックアップファイルではありません。");
-      }
-    } catch {
-      alert("ファイルの読み込みに失敗しました。");
-    }
-    event.target.value = "";
-  };
-  reader.readAsText(file);
-}
+            if (selectedLabels.length === 0) {
+                alert("カットを最低1つ以上選択（または入力）してください。");
+                return;
+            }
 
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, s => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[s]));
-}
+            if (editingFormItemId) {
+                const item = appState[currentMember].find(i => i.id === editingFormItemId);
+                const oldMap = {};
+                item.cutList.forEach(c => { oldMap[c.label] = c; });
 
-// Service Worker 登録（Androidホーム画面アプリ化用）
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
-}
+                item.year = year;
+                item.event = event;
+                item.title = title;
+                item.cutList = selectedLabels.map(label => {
+                    if (oldMap[label]) return oldMap[label];
+                    return { label, owned: false, photo: null };
+                });
+            } else {
+                appState[currentMember].push({
+                    id: `${currentMember}_${Date.now()}`,
+                    year,
+                    event,
+                    title,
+                    cutList: selectedLabels.map(label => ({ label, owned: false, photo: null }))
+                });
+            }
 
-boot();
+            await saveStateToDB(appState);
+            closeModal("formModal");
+            renderList();
+        }
+
+        async function deleteCurrentItem() {
+            if (!editingFormItemId) return;
+            const item = appState[currentMember].find(i => i.id === editingFormItemId);
+            if (!confirm(`「${item.title}」をリストから完全に削除しますか？\n（登録した写真も削除されます）`)) return;
+
+            appState[currentMember] = appState[currentMember].filter(i => i.id !== editingFormItemId);
+            await saveStateToDB(appState);
+            closeModal("formModal");
+            renderList();
+        }
+
+        // ==========================================
+        // 6. 各カットの所持・写真登録モーダル
+        // ==========================================
+        function openCutModal(itemId, cutIndex) {
+            editingCutTarget = { itemId, cutIndex };
+            const item = appState[currentMember].find(i => i.id === itemId);
+            const cutData = item.cutList[cutIndex];
+
+            document.getElementById("modalTitle").textContent = `${item.title}（${cutData.label}）`;
+            document.getElementById("modalSub").textContent = `${item.year} / ${item.event}`;
+            updateCutModalUI(cutData);
+
+            document.getElementById("cutModal").classList.add("open");
+        }
+
+        function updateCutModalUI(cutData) {
+            const toggleBtn = document.getElementById("toggleOwnedBtn");
+            toggleBtn.textContent = cutData.owned ? "✔ 所持中（タップで未所持に戻す）" : "＋ 所持済みにチェックする";
+            toggleBtn.className = cutData.owned ? "btn btn-outline" : "btn btn-owned";
+
+            const previewArea = document.getElementById("previewArea");
+            const delBtn = document.getElementById("deletePhotoBtn");
+
+            if (cutData.photo) {
+                previewArea.innerHTML = `<img src="${cutData.photo}" alt="登録生写真">`;
+                delBtn.style.display = "block";
+            } else {
+                previewArea.innerHTML = `<span style="color:#94a3b8; font-size:0.85rem;">写真は未登録です</span>`;
+                delBtn.style.display = "none";
+            }
+        }
+
+        async function toggleOwnedState() {
+            const { itemId, cutIndex } = editingCutTarget;
+            const item = appState[currentMember].find(i => i.id === itemId);
+            item.cutList[cutIndex].owned = !item.cutList[cutIndex].owned;
+            await saveStateToDB(appState);
+            updateCutModalUI(item.cutList[cutIndex]);
+            renderList();
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = async () => {
+                    const canvas = document.createElement("canvas");
+                    const MAX_SIZE = 800;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > h && w > MAX_SIZE) {
+                        h = Math.round(h * (MAX_SIZE / w));
+                        w = MAX_SIZE;
+                    } else if (h >= w && h > MAX_SIZE) {
+                        w = Math.round(w * (MAX_SIZE / h));
+                        h = MAX_SIZE;
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, w, h);
+
+                    const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+                    const { itemId, cutIndex } = editingCutTarget;
+                    const item = appState[currentMember].find(i => i.id === itemId);
+                    item.cutList[cutIndex].photo = compressedDataUrl;
+                    item.cutList[cutIndex].owned = true;
+
+                    await saveStateToDB(appState);
+                    updateCutModalUI(item.cutList[cutIndex]);
+                    renderList();
+                    event.target.value = "";
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function removePhoto() {
+            const { itemId, cutIndex } = editingCutTarget;
+            const item = appState[currentMember].find(i => i.id === itemId);
+            item.cutList[cutIndex].photo = null;
+            await saveStateToDB(appState);
+            updateCutModalUI(item.cutList[cutIndex]);
+            renderList();
+        }
+
+        // ==========================================
+        // 7. バックアップ & 共通ユーティリティ
+        // ==========================================
+        function exportBackup() {
+            const json = JSON.stringify(appState);
+            const blob = new Blob([json], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            const dateStr = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `生写真バックアップ_${dateStr}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed.kirari && parsed.hinano) {
+                        appState = migrateIfNeeded(parsed);
+                        await saveStateToDB(appState);
+                        renderList();
+                        alert("バックアップから復元しました！");
+                    } else {
+                        alert("正しいバックアップファイルではありません。");
+                    }
+                } catch {
+                    alert("ファイルの読み込みに失敗しました。");
+                }
+                event.target.value = "";
+            };
+            reader.readAsText(file);
+        }
+
+        function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+        function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[s]));
+        }
+
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("sw.js").catch(() => { });
+        }
+
+        boot();
     </script>
 </body>
 </html>
-
