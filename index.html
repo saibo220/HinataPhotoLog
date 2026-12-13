@@ -5,13 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>生写真管理帳 - 竹内希来里 & 蔵盛妃那乃</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0284c7">
+    <meta name="theme-color" content="#991b1b">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <style>
         :root {
-            --primary: #0284c7;
-            --primary-light: #e0f2fe;
-            --bg: #f8fafc;
+            --bg-red-1: #991b1b;
+            --bg-red-2: #7f1d1d;
+            --kirari-yellow: #fef08a;
+            --kirari-yellow-btn: #facc15;
+            --kirari-yellow-dark: #ca8a04;
+            --kirari-text: #713f12;
+            --hinano-pink: #fbcfe8;
+            --hinano-pink-btn: #f9a8d4;
+            --hinano-pink-dark: #db2777;
+            --hinano-text: #831843;
             --card: #ffffff;
             --text: #1e293b;
             --muted: #64748b;
@@ -29,138 +36,268 @@
             margin: 0;
             padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
-            background: var(--bg);
+            background: linear-gradient(180deg, var(--bg-red-1) 0%, var(--bg-red-2) 100%);
+            background-attachment: fixed;
             color: var(--text);
             padding-bottom: 84px;
+            min-height: 100vh;
         }
 
-        /* ヘッダー */
         header {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            background: rgba(127, 29, 29, 0.95);
             color: white;
             padding: 12px 16px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-        }
-
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            gap: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
         }
 
         .header-title {
             font-size: 1rem;
-            font-weight: 700;
+            font-weight: 800;
             margin: 0;
-            white-space: nowrap;
+            text-align: center;
+            letter-spacing: 0.03em;
         }
 
-        .backup-btns {
-            display: flex;
-            gap: 4px;
-            flex-wrap: wrap;
-            justify-content: flex-end;
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 14px 16px;
         }
 
-            .backup-btns button {
-                background: rgba(255,255,255,0.22);
-                border: 1px solid rgba(255,255,255,0.45);
-                color: white;
-                border-radius: 6px;
-                padding: 4px 7px;
-                font-size: 0.72rem;
-                font-weight: 600;
-                cursor: pointer;
-                white-space: nowrap;
-            }
+        .card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+        }
 
-        /* メンバー切替タブ */
-        .member-tabs {
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin: 0 0 10px 0;
+        }
+
+        /* メンバー選択ボタン */
+        .member-selector {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            gap: 10px;
+            margin-bottom: 12px;
         }
 
-        .member-tab {
+        .member-btn {
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 11px 8px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: transform 0.12s, box-shadow 0.15s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+            .member-btn:active {
+                transform: scale(0.97);
+            }
+
+            .member-btn.kirari {
+                background: var(--kirari-yellow-btn);
+                color: var(--kirari-text);
+            }
+
+                .member-btn.kirari.active {
+                    background: var(--kirari-yellow);
+                    border-color: #ffffff;
+                    box-shadow: 0 0 0 3px var(--kirari-yellow-dark), 0 4px 12px rgba(0, 0, 0, 0.25);
+                }
+
+            .member-btn.hinano {
+                background: var(--hinano-pink-btn);
+                color: var(--hinano-text);
+            }
+
+                .member-btn.hinano.active {
+                    background: var(--hinano-pink);
+                    border-color: #ffffff;
+                    box-shadow: 0 0 0 3px var(--hinano-pink-dark), 0 4px 12px rgba(0, 0, 0, 0.25);
+                }
+
+        /* ホーム画面：お気に入り */
+        .fav-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .fav-box {
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            border: 2px solid var(--border);
+        }
+
+            .fav-box.kirari {
+                background: #fefce8;
+                border-color: var(--kirari-yellow-btn);
+            }
+
+            .fav-box.hinano {
+                background: #fdf2f8;
+                border-color: var(--hinano-pink-btn);
+            }
+
+        .fav-name {
+            font-weight: 800;
+            font-size: 0.88rem;
+            margin-bottom: 8px;
+        }
+
+        .fav-img-box {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background: #f1f5f9;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            cursor: pointer;
+            border: 1px dashed #cbd5e1;
+        }
+
+            .fav-img-box img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        .fav-empty {
+            font-size: 0.75rem;
+            color: var(--muted);
+            padding: 8px;
+        }
+
+        .fav-btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+        }
+
+        .mini-photo-btn {
             border: none;
             border-radius: 8px;
-            padding: 8px;
+            padding: 6px 4px;
+            font-size: 0.72rem;
             font-weight: 700;
-            font-size: 0.9rem;
             cursor: pointer;
-            background: rgba(255,255,255,0.25);
             color: white;
-            transition: all 0.2s;
+            background: #334155;
         }
 
-            .member-tab.active.kirari {
-                background: #fef08a;
-                color: #854d0e;
-                box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            .mini-photo-btn.gallery {
+                background: #64748b;
             }
 
-            .member-tab.active.hinano {
-                background: #fbcfe8;
-                color: #9d174d;
-                box-shadow: 0 2px 4px rgba(0,0,0,0.15);
-            }
-
-        /* 進捗＆検索エリア */
-        .controls {
-            padding: 12px 16px;
-            background: white;
-            border-bottom: 1px solid var(--border);
+        /* ホーム画面：コンプリート率・リーチ */
+        .stat-box {
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
         }
 
-        .stats-bar {
+            .stat-box:last-child {
+                margin-bottom: 0;
+            }
+
+            .stat-box.kirari {
+                background: #fefce8;
+                border-left: 5px solid var(--kirari-yellow-dark);
+            }
+
+            .stat-box.hinano {
+                background: #fdf2f8;
+                border-left: 5px solid var(--hinano-pink-dark);
+            }
+
+        .stat-top {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
+            align-items: baseline;
             margin-bottom: 6px;
-            font-weight: 600;
+        }
+
+        .stat-pct {
+            font-size: 1.25rem;
+            font-weight: 900;
         }
 
         .progress-track {
             width: 100%;
             height: 8px;
-            background: var(--border);
+            background: #e2e8f0;
             border-radius: 999px;
             overflow: hidden;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
 
-        .progress-fill {
+        .progress-fill-kirari {
             height: 100%;
-            background: var(--owned);
+            background: var(--kirari-yellow-dark);
             width: 0%;
             transition: width 0.3s ease;
         }
 
-        .search-row {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 8px;
+        .progress-fill-hinano {
+            height: 100%;
+            background: var(--hinano-pink-dark);
+            width: 0%;
+            transition: width 0.3s ease;
         }
 
+        .reach-heading {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #b91c1c;
+            margin: 6px 0 4px;
+        }
+
+        .reach-list {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 0.8rem;
+            color: var(--text);
+        }
+
+            .reach-list li {
+                margin-bottom: 2px;
+            }
+
+        /* 検索・絞り込み・組数 */
         .search-input {
             width: 100%;
-            padding: 8px 12px;
+            padding: 9px 12px;
             border: 1px solid var(--border);
             border-radius: 8px;
             font-size: 0.9rem;
+            margin-bottom: 8px;
         }
 
         .filter-row {
             display: flex;
             gap: 6px;
             overflow-x: auto;
-            padding-bottom: 2px;
+            padding-bottom: 4px;
+            margin-bottom: 10px;
         }
 
         .filter-chip {
@@ -168,21 +305,48 @@
             background: white;
             color: var(--muted);
             border-radius: 999px;
-            padding: 4px 12px;
-            font-size: 0.78rem;
+            padding: 5px 11px;
+            font-size: 0.76rem;
+            font-weight: 700;
             white-space: nowrap;
             cursor: pointer;
         }
 
             .filter-chip.active {
-                background: var(--primary);
+                background: var(--bg-red-1);
                 color: white;
-                border-color: var(--primary);
+                border-color: var(--bg-red-1);
             }
 
-        /* カードリスト */
+        .count-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 12px;
+        }
+
+        .count-num-only {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--bg-red-1);
+        }
+
+        .add-btn {
+            background: var(--bg-red-1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* 衣装カード */
         .list-container {
-            padding: 12px 16px;
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -202,7 +366,7 @@
             border-radius: 12px;
             padding: 12px;
             border: 1px solid var(--border);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
         }
 
             .photo-card.comp {
@@ -265,7 +429,6 @@
             line-height: 1.35;
         }
 
-        /* カットボタン群（枚数に応じて自動調整） */
         .cuts-grid {
             display: grid;
             gap: 6px;
@@ -301,7 +464,6 @@
             padding: 6px 4px;
             background: #f8fafc;
             cursor: pointer;
-            position: relative;
             min-height: 68px;
             transition: all 0.15s;
         }
@@ -330,19 +492,52 @@
         }
 
         .cut-thumb {
-            width: 36px;
-            height: 48px;
+            width: 38px;
+            height: 50px;
             object-fit: cover;
             border-radius: 4px;
             margin-top: 4px;
-            border: 1px solid rgba(0,0,0,0.1);
+            border: 1px solid rgba(0, 0, 0, 0.12);
         }
+
+        /* 下部ナビゲーション */
+        nav.bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 66px;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-tab {
+            border: none;
+            background: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+            .nav-tab.active {
+                color: var(--bg-red-1);
+                background: #fef2f2;
+            }
 
         /* モーダル */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0, 0, 0, 0.6);
             display: none;
             align-items: center;
             justify-content: center;
@@ -360,7 +555,7 @@
             width: 100%;
             max-width: 420px;
             padding: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
             max-height: 90vh;
             overflow-y: auto;
         }
@@ -389,7 +584,6 @@
             margin-bottom: 12px;
         }
 
-        /* カット選択チェックボックス群 */
         .cut-selector-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -413,7 +607,6 @@
             .cut-check-label input {
                 width: 16px;
                 height: 16px;
-                accent-color: var(--primary);
             }
 
         .preview-area {
@@ -453,7 +646,12 @@
         }
 
         .btn-primary {
-            background: var(--primary);
+            background: var(--bg-red-1);
+            color: white;
+        }
+
+        .btn-camera {
+            background: #0284c7;
             color: white;
         }
 
@@ -479,64 +677,127 @@
             gap: 8px;
         }
 
-        /* 追加ボタン */
-        .fab {
-            position: fixed;
-            right: 18px;
-            bottom: 18px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 999px;
-            padding: 12px 18px;
-            font-weight: 700;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
-            cursor: pointer;
-            z-index: 90;
+        .hidden {
+            display: none !important;
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="header-top">
-            <h1 class="header-title">📷 生写真管理帳</h1>
-            <div class="backup-btns">
-                <button onclick="resetToInitialList()" title="初期リストを再読込">初期読込</button>
-                <button onclick="exportBackup()">保存</button>
-                <button onclick="document.getElementById('importFile').click()">復元</button>
-                <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
-            </div>
-        </div>
-        <div class="member-tabs">
-            <button id="tab-kirari" class="member-tab active kirari" onclick="switchMember('kirari')">竹内希来里</button>
-            <button id="tab-hinano" class="member-tab hinano" onclick="switchMember('hinano')">蔵盛妃那乃</button>
-        </div>
+        <h1 class="header-title">生写真管理帳</h1>
     </header>
 
-    <div class="controls">
-        <div class="stats-bar">
-            <span id="stats-text">所持: 0 / 0 枚</span>
-            <span id="stats-percent">0%</span>
-        </div>
-        <div class="progress-track">
-            <div id="progress-fill" class="progress-fill"></div>
-        </div>
-        <div class="search-row">
-            <input type="text" id="searchInput" class="search-input" placeholder="衣装名・イベント名・年で検索..." oninput="renderList()">
-        </div>
-        <div class="filter-row">
-            <button class="filter-chip active" data-filter="all" onclick="setFilter('all', this)">すべて</button>
-            <button class="filter-chip" data-filter="unowned" onclick="setFilter('unowned', this)">未所持あり</button>
-            <button class="filter-chip" data-filter="partial" onclick="setFilter('partial', this)">一部所持</button>
-            <button class="filter-chip" data-filter="comp" onclick="setFilter('comp', this)">コンプ済</button>
-            <button class="filter-chip" data-filter="hasPhoto" onclick="setFilter('hasPhoto', this)">写真登録済</button>
-        </div>
-    </div>
+    <!-- 1. ホーム画面 -->
+    <main id="view-home" class="container">
+        <div class="card">
+            <h2 class="section-title">一番お気に入りの生写真</h2>
+            <div class="fav-grid">
+                <div class="fav-box kirari">
+                    <div class="fav-name">竹内希来里</div>
+                    <div class="fav-img-box" onclick="viewFullImage(appState.favorites.kirari)">
+                        <img id="fav-img-kirari" class="hidden" alt="竹内希来里 お気に入り">
+                        <span id="fav-empty-kirari" class="fav-empty">未登録<br>下のボタンから登録</span>
+                    </div>
+                    <div class="fav-btn-row">
+                        <button class="mini-photo-btn" onclick="triggerFavPhoto('kirari', true)">撮る</button>
+                        <button class="mini-photo-btn gallery" onclick="triggerFavPhoto('kirari', false)">選ぶ</button>
+                    </div>
+                </div>
 
-    <div id="listContainer" class="list-container"></div>
+                <div class="fav-box hinano">
+                    <div class="fav-name">蔵盛妃那乃</div>
+                    <div class="fav-img-box" onclick="viewFullImage(appState.favorites.hinano)">
+                        <img id="fav-img-hinano" class="hidden" alt="蔵盛妃那乃 お気に入り">
+                        <span id="fav-empty-hinano" class="fav-empty">未登録<br>下のボタンから登録</span>
+                    </div>
+                    <div class="fav-btn-row">
+                        <button class="mini-photo-btn" onclick="triggerFavPhoto('hinano', true)">撮る</button>
+                        <button class="mini-photo-btn gallery" onclick="triggerFavPhoto('hinano', false)">選ぶ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    <button class="fab" onclick="openFormModal(null)">＋ 衣装追加</button>
+        <div class="card">
+            <h2 class="section-title">コンプリート率・あと1枚でコンプ</h2>
+            <div id="home-stats"></div>
+        </div>
+    </main>
+
+    <!-- 2. コレクション画面 -->
+    <main id="view-collection" class="container hidden">
+        <div class="member-selector">
+            <button id="tab-kirari" class="member-btn kirari active" onclick="switchMember('kirari')">
+                <span>竹内希来里</span>
+                <span style="font-size:0.72rem; font-weight:700;">コレクション</span>
+            </button>
+            <button id="tab-hinano" class="member-btn hinano" onclick="switchMember('hinano')">
+                <span>蔵盛妃那乃</span>
+                <span style="font-size:0.72rem; font-weight:700;">コレクション</span>
+            </button>
+        </div>
+
+        <div class="card" style="margin-bottom:12px;">
+            <input type="text" id="searchInput" class="search-input" placeholder="年・イベント名・衣装名で検索..." oninput="renderList()">
+            <div class="filter-row">
+                <button class="filter-chip active" data-filter="all" onclick="setFilter('all', this)">すべて</button>
+                <button class="filter-chip" data-filter="unownedOnly" onclick="setFilter('unownedOnly', this)">未所持</button>
+                <button class="filter-chip" data-filter="unowned" onclick="setFilter('unowned', this)">未所持あり</button>
+                <button class="filter-chip" data-filter="partial" onclick="setFilter('partial', this)">一部所持</button>
+                <button class="filter-chip" data-filter="comp" onclick="setFilter('comp', this)">コンプ済み</button>
+            </div>
+            <div class="count-bar">
+                <div>
+                    <span style="font-size:0.78rem; font-weight:700; color:var(--muted);">組数：</span>
+                    <span id="filtered-count" class="count-num-only">0</span>
+                </div>
+                <button class="add-btn" onclick="openFormModal(null)">+ 衣装追加</button>
+            </div>
+        </div>
+
+        <div id="listContainer" class="list-container"></div>
+    </main>
+
+    <!-- 3. 設定画面 -->
+    <main id="view-settings" class="container hidden">
+        <div class="card">
+            <h2 class="section-title">バックアップと復元</h2>
+            <p style="font-size:0.82rem; color:var(--muted); margin-top:0; line-height:1.5;">
+                記録は端末内に自動で保存されます。機種変更や万が一に備えてバックアップファイル（.json）を保存・復元できます。
+            </p>
+            <div class="modal-actions">
+                <button class="btn btn-camera" onclick="exportBackup()">バックアップを保存する</button>
+                <button class="btn btn-owned" onclick="document.getElementById('importFile').click()">バックアップから復元する</button>
+                <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">初期リスト再読込</h2>
+            <p style="font-size:0.82rem; color:var(--muted); margin-top:0; line-height:1.5;">
+                元の初期生写真リストの状態に戻します。
+            </p>
+            <button class="btn btn-danger" onclick="resetToInitialList()">初期リストを読み込む</button>
+        </div>
+    </main>
+
+    <!-- 下部ナビゲーション -->
+    <nav class="bottom-nav">
+        <button id="nav-home" class="nav-tab active" onclick="switchTab('home')">
+            <span>ホーム</span>
+        </button>
+        <button id="nav-collection" class="nav-tab" onclick="switchTab('collection')">
+            <span>コレクション</span>
+        </button>
+        <button id="nav-settings" class="nav-tab" onclick="switchTab('settings')">
+            <span>設定</span>
+        </button>
+    </nav>
+
+    <!-- カメラ・ギャラリー用 input -->
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleImageUpload(event)">
+    <input type="file" id="galleryInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)">
 
     <!-- カット編集・写真登録モーダル -->
     <div id="cutModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'cutModal')">
@@ -550,23 +811,21 @@
 
             <div class="modal-actions">
                 <button id="toggleOwnedBtn" class="btn btn-owned" onclick="toggleOwnedState()">所持にする</button>
-
-                <label class="btn btn-primary" style="display:block;">
-                    📷 写真を撮る / 画像を選択
-                    <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)">
-                </label>
-
+                <div class="btn-row-2">
+                    <button type="button" class="btn btn-camera" onclick="openPhotoPicker('cut', true)">写真を撮る</button>
+                    <button type="button" class="btn btn-primary" onclick="openPhotoPicker('cut', false)">画像を選ぶ</button>
+                </div>
                 <button id="deletePhotoBtn" class="btn btn-danger" style="display:none;" onclick="removePhoto()">写真を削除する</button>
                 <button class="btn btn-outline" onclick="closeModal('cutModal')">閉じる</button>
             </div>
         </div>
     </div>
 
-    <!-- 衣装の追加・編集モーダル（既存・新規共通） -->
+    <!-- 衣装の追加・編集モーダル -->
     <div id="formModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'formModal')">
         <div class="modal-box">
             <h3 id="formModalTitle" class="modal-title">生写真の追加・編集</h3>
-            <p class="modal-sub">名前や存在するカットの種類を自由に変更できます</p>
+            <p class="modal-sub">衣装名やカットの種類を自由に変更できます</p>
 
             <div class="form-group">
                 <label class="field-label">発売年</label>
@@ -574,7 +833,7 @@
             </div>
             <div class="form-group">
                 <label class="field-label">発売イベント / 時期</label>
-                <input type="text" id="formEvent" class="search-input" placeholder="例: ７回目のひな誕祭">
+                <input type="text" id="formEvent" class="search-input" placeholder="例: 7回目のひな誕祭">
             </div>
             <div class="form-group">
                 <label class="field-label">生写真タイトル（衣装名）</label>
@@ -596,8 +855,8 @@
             <div id="editOnlyTools" style="display:none; margin-bottom:14px;">
                 <label class="field-label">リスト内の並び順移動</label>
                 <div class="btn-row-2" style="margin-bottom:8px;">
-                    <button type="button" class="btn btn-outline" style="padding:8px; font-size:0.8rem;" onclick="moveItemEdge('top')">⏫ 一番上へ移動</button>
-                    <button type="button" class="btn btn-outline" style="padding:8px; font-size:0.8rem;" onclick="moveItemEdge('bottom')">⏬ 一番下へ移動</button>
+                    <button type="button" class="btn btn-outline" style="padding:8px; font-size:0.8rem;" onclick="moveItemEdge('top')">一番上へ移動</button>
+                    <button type="button" class="btn btn-outline" style="padding:8px; font-size:0.8rem;" onclick="moveItemEdge('bottom')">一番下へ移動</button>
                 </div>
             </div>
 
@@ -609,9 +868,19 @@
         </div>
     </div>
 
+    <!-- 画像拡大モーダル -->
+    <div id="fullImgModal" class="modal-backdrop" onclick="closeModal('fullImgModal')">
+        <div class="modal-box" style="text-align:center;" onclick="event.stopPropagation()">
+            <img id="fullImgTag" style="max-width:100%; max-height:72vh; border-radius:10px;" alt="拡大画像">
+            <div style="margin-top:12px;">
+                <button class="btn btn-outline" onclick="closeModal('fullImgModal')">閉じる</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // ==========================================
-        // 1. 初期マスターデータ（Wordファイル全記録・○はリセット済）
+        // 1. 初期マスターデータ
         // ==========================================
         const INITIAL_DATA = {
             kirari: [
@@ -838,10 +1107,11 @@
         };
 
         // ==========================================
-        // 2. IndexedDB データベース管理
+        // 2. IndexedDB + localStorage 永続保存
         // ==========================================
-        const DB_NAME = "HinataPhotoManagerDB_v2";
+        const DB_NAME = "HinataPhotoManagerDB_v3";
         const DB_VERSION = 1;
+        const LS_KEY = "HinataPhotoManager_State_v3";
         let db = null;
 
         function initDB() {
@@ -862,28 +1132,58 @@
             });
         }
 
-        function saveStateToDB(state) {
-            if (!db) return Promise.resolve();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction("appState", "readwrite");
-                tx.objectStore("appState").put(state, "mainData");
-                tx.oncomplete = () => resolve();
-                tx.onerror = (e) => reject(e);
-            });
+        async function saveState() {
+            if (db) {
+                try {
+                    await new Promise((resolve, reject) => {
+                        const tx = db.transaction("appState", "readwrite");
+                        tx.objectStore("appState").put(appState, "mainData");
+                        tx.oncomplete = () => resolve();
+                        tx.onerror = (e) => reject(e);
+                    });
+                } catch (e) {
+                    console.warn("IndexedDB save error:", e);
+                }
+            }
+            try {
+                localStorage.setItem(LS_KEY, JSON.stringify(appState));
+            } catch (e) {
+                // 写真データが大きい場合は localStorage 容量上限を超えることがあるため IndexedDB を主軸に保持
+            }
         }
 
-        function loadStateFromDB() {
-            if (!db) return Promise.resolve(null);
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction("appState", "readonly");
-                const req = tx.objectStore("appState").get("mainData");
-                req.onsuccess = () => resolve(req.result);
-                req.onerror = (e) => reject(e);
-            });
+        async function loadState() {
+            if (db) {
+                try {
+                    const saved = await new Promise((resolve, reject) => {
+                        const tx = db.transaction("appState", "readonly");
+                        const req = tx.objectStore("appState").get("mainData");
+                        req.onsuccess = () => resolve(req.result);
+                        req.onerror = (e) => reject(e);
+                    });
+                    if (saved && saved.kirari && saved.hinano) {
+                        return normalizeState(saved);
+                    }
+                } catch (e) {
+                    console.warn("IndexedDB load error:", e);
+                }
+            }
+            try {
+                const raw = localStorage.getItem(LS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.kirari && parsed.hinano) {
+                        return normalizeState(parsed);
+                    }
+                }
+            } catch (e) {
+                console.warn("localStorage load error:", e);
+            }
+            return null;
         }
 
         // ==========================================
-        // 3. データ初期化・マイグレーション
+        // 3. データ初期化・正規化
         // ==========================================
         const LEGACY_KEY_MAP = {
             full: "全身",
@@ -894,7 +1194,11 @@
         };
 
         function buildDefaultState() {
-            const result = { kirari: [], hinano: [] };
+            const result = {
+                favorites: { kirari: null, hinano: null },
+                kirari: [],
+                hinano: []
+            };
             ["kirari", "hinano"].forEach(member => {
                 result[member] = INITIAL_DATA[member].map((row, idx) => {
                     const isSingle = !!row[3];
@@ -911,17 +1215,36 @@
             return result;
         }
 
-        function migrateIfNeeded(state) {
+        function normalizeState(raw) {
+            const state = {
+                favorites: {
+                    kirari: (raw.favorites && raw.favorites.kirari) || null,
+                    hinano: (raw.favorites && raw.favorites.hinano) || null
+                },
+                kirari: [],
+                hinano: []
+            };
             ["kirari", "hinano"].forEach(member => {
-                if (!Array.isArray(state[member])) state[member] = [];
-                state[member] = state[member].map(item => {
-                    if (Array.isArray(item.cutList)) return item;
+                const list = Array.isArray(raw[member]) ? raw[member] : [];
+                state[member] = list.map(item => {
+                    if (Array.isArray(item.cutList)) {
+                        return {
+                            id: item.id,
+                            year: item.year || "",
+                            event: item.event || "",
+                            title: item.title || "",
+                            cutList: item.cutList.map(c => ({
+                                label: c.label,
+                                owned: !!c.owned,
+                                photo: c.photo || null
+                            }))
+                        };
+                    }
                     const cutList = [];
                     if (item.cuts) {
                         Object.keys(item.cuts).forEach(k => {
-                            const label = LEGACY_KEY_MAP[k] || k;
                             cutList.push({
-                                label,
+                                label: LEGACY_KEY_MAP[k] || k,
                                 owned: !!item.cuts[k].owned,
                                 photo: item.cuts[k].photo || null
                             });
@@ -929,9 +1252,9 @@
                     }
                     return {
                         id: item.id,
-                        year: item.year,
-                        event: item.event,
-                        title: item.title,
+                        year: item.year || "",
+                        event: item.event || "",
+                        title: item.title || "",
                         cutList
                     };
                 });
@@ -940,43 +1263,125 @@
         }
 
         // ==========================================
-        // 4. アプリ状態・描画・並び替えロジック
+        // 4. 状態・画面切替・ホーム描画
         // ==========================================
-        let appState = buildDefaultState(); // 初期状態から必ずデータを保持
+        let appState = buildDefaultState();
+        let currentTab = "home";
         let currentMember = "kirari";
         let currentFilter = "all";
+        let photoTargetMode = null;
+        let favTargetMember = null;
         let editingCutTarget = null;
         let editingFormItemId = null;
 
         async function boot() {
-            renderList(); // まず初期データを即描画（万が一DB遅延があっても空にならない）
+            renderHome();
+            renderList();
             try {
                 await initDB();
-                const saved = await loadStateFromDB();
-                if (saved && Array.isArray(saved.kirari) && Array.isArray(saved.hinano) && (saved.kirari.length > 0 || saved.hinano.length > 0)) {
-                    appState = migrateIfNeeded(saved);
-                    await saveStateToDB(appState);
+                const saved = await loadState();
+                if (saved && (saved.kirari.length > 0 || saved.hinano.length > 0)) {
+                    appState = saved;
+                    await saveState();
                 } else {
                     appState = buildDefaultState();
-                    await saveStateToDB(appState);
+                    await saveState();
                 }
+                renderHome();
                 renderList();
             } catch (e) {
-                console.error("DB初期化エラー:", e);
+                console.error("DB boot error:", e);
             }
         }
 
-        // ヘッダーの「初期読込」ボタン用
-        async function resetToInitialList() {
-            if (!confirm("Wordファイルの初期生写真リスト（竹内希来里・蔵盛妃那乃）を最初から読み込み直しますか？\n（※現在のチェックや追加データは初期状態に戻ります）")) {
-                return;
-            }
-            appState = buildDefaultState();
-            await saveStateToDB(appState);
-            renderList();
-            alert("初期生写真リストを読み込みました！");
+        function switchTab(tab) {
+            currentTab = tab;
+            ["home", "collection", "settings"].forEach(t => {
+                document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+                document.getElementById(`nav-${t}`).classList.toggle("active", t === tab);
+            });
+            if (tab === "home") renderHome();
+            if (tab === "collection") renderList();
         }
 
+        function renderHome() {
+            ["kirari", "hinano"].forEach(m => {
+                const imgEl = document.getElementById(`fav-img-${m}`);
+                const emptyEl = document.getElementById(`fav-empty-${m}`);
+                if (appState.favorites[m]) {
+                    imgEl.src = appState.favorites[m];
+                    imgEl.classList.remove("hidden");
+                    emptyEl.classList.add("hidden");
+                } else {
+                    imgEl.classList.add("hidden");
+                    emptyEl.classList.remove("hidden");
+                }
+            });
+
+            const statsContainer = document.getElementById("home-stats");
+            const members = [
+                { key: "kirari", label: "竹内希来里", fillClass: "progress-fill-kirari" },
+                { key: "hinano", label: "蔵盛妃那乃", fillClass: "progress-fill-hinano" }
+            ];
+
+            statsContainer.innerHTML = members.map(m => {
+                const list = appState[m.key] || [];
+                let totalCuts = 0;
+                let ownedCuts = 0;
+                const reachList = [];
+
+                list.forEach(item => {
+                    const total = item.cutList.length;
+                    const owned = item.cutList.filter(c => c.owned).length;
+                    totalCuts += total;
+                    ownedCuts += owned;
+                    if (total > 1 && total - owned === 1) {
+                        const missing = item.cutList.find(c => !c.owned);
+                        reachList.push(`${item.year} / ${item.event}「${item.title}」（あと: ${missing.label}）`);
+                    }
+                });
+
+                const pct = totalCuts > 0 ? Math.round((ownedCuts / totalCuts) * 1000) / 10 : 0;
+
+                return `
+                        <div class="stat-box ${m.key}">
+                            <div class="stat-top">
+                                <strong style="font-size:0.92rem;">${m.label}</strong>
+                                <div>
+                                    <span style="font-size:0.78rem; color:var(--muted);">${ownedCuts} / ${totalCuts}枚 </span>
+                                    <span class="stat-pct">${pct}%</span>
+                                </div>
+                            </div>
+                            <div class="progress-track">
+                                <div class="${m.fillClass}" style="width:${pct}%"></div>
+                            </div>
+                            <div class="reach-heading">あと1枚でコンプ（${reachList.length}組）</div>
+                            ${reachList.length > 0
+                        ? `<ul class="reach-list">${reachList.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>`
+                        : `<div style="font-size:0.76rem; color:var(--muted);">あと1枚の衣装はありません</div>`
+                    }
+                        </div>
+                    `;
+            }).join("");
+        }
+
+        function triggerFavPhoto(member, useCamera) {
+            photoTargetMode = "fav";
+            favTargetMember = member;
+            const input = document.getElementById(useCamera ? "cameraInput" : "galleryInput");
+            input.value = "";
+            input.click();
+        }
+
+        function viewFullImage(src) {
+            if (!src) return;
+            document.getElementById("fullImgTag").src = src;
+            document.getElementById("fullImgModal").classList.add("open");
+        }
+
+        // ==========================================
+        // 5. コレクション画面描画・検索・絞り込み
+        // ==========================================
         function switchMember(member) {
             currentMember = member;
             document.getElementById("tab-kirari").classList.toggle("active", member === "kirari");
@@ -996,47 +1401,34 @@
             const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
             const items = appState[currentMember] || [];
 
-            // 全体統計の計算
-            let totalCuts = 0;
-            let ownedCuts = 0;
-            items.forEach(item => {
-                totalCuts += item.cutList.length;
-                item.cutList.forEach(c => { if (c.owned) ownedCuts++; });
-            });
-
-            const pct = totalCuts > 0 ? Math.round((ownedCuts / totalCuts) * 1000) / 10 : 0;
-            document.getElementById("stats-text").textContent = `所持: ${ownedCuts} / ${totalCuts} 枚`;
-            document.getElementById("stats-percent").textContent = `${pct}%`;
-            document.getElementById("progress-fill").style.width = `${pct}%`;
-
-            if (items.length === 0) {
-                container.innerHTML = `
-          <div class="empty-box">
-            <p style="margin-bottom:12px;">表示する生写真データがありません。</p>
-            <button class="btn btn-primary" style="max-width:240px;" onclick="resetToInitialList()">初期リストを読み込む</button>
-          </div>
-        `;
-                return;
-            }
-
-            // フィルタリング
             const filtered = items.filter(item => {
                 const matchText = !keyword ||
-                    item.year.toLowerCase().includes(keyword) ||
-                    item.event.toLowerCase().includes(keyword) ||
-                    item.title.toLowerCase().includes(keyword);
+                    (item.year || "").toLowerCase().includes(keyword) ||
+                    (item.event || "").toLowerCase().includes(keyword) ||
+                    (item.title || "").toLowerCase().includes(keyword);
                 if (!matchText) return false;
 
                 const total = item.cutList.length;
                 const ownedCount = item.cutList.filter(c => c.owned).length;
-                const hasPhoto = item.cutList.some(c => !!c.photo);
 
+                if (currentFilter === "unownedOnly") return total > 0 && ownedCount === 0;
                 if (currentFilter === "unowned") return ownedCount < total;
                 if (currentFilter === "partial") return ownedCount > 0 && ownedCount < total;
                 if (currentFilter === "comp") return total > 0 && ownedCount === total;
-                if (currentFilter === "hasPhoto") return hasPhoto;
                 return true;
             });
+
+            document.getElementById("filtered-count").textContent = String(filtered.length);
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                        <div class="empty-box">
+                            <p style="margin-bottom:12px;">表示する生写真データがありません。</p>
+                            <button class="btn btn-primary" style="max-width:240px;" onclick="resetToInitialList()">初期リストを読み込む</button>
+                        </div>
+                    `;
+                return;
+            }
 
             const isFiltered = keyword !== "" || currentFilter !== "all";
 
@@ -1051,36 +1443,36 @@
                         ? `<img src="${c.photo}" class="cut-thumb" alt="${escapeHtml(c.label)}">`
                         : `<span class="cut-status">${c.owned ? "所持" : "未所持"}</span>`;
                     return `
-            <button class="cut-btn ${c.owned ? "owned" : ""}" onclick="openCutModal('${item.id}', ${cIdx})">
-              <span class="cut-label">${escapeHtml(c.label)}</span>
-              ${thumbHtml}
-            </button>
-          `;
+                            <button class="cut-btn ${c.owned ? "owned" : ""}" onclick="openCutModal('${item.id}', ${cIdx})">
+                                <span class="cut-label">${escapeHtml(c.label)}</span>
+                                ${thumbHtml}
+                            </button>
+                        `;
                 }).join("");
 
                 const sortButtons = isFiltered ? "" : `
-          <button class="tool-btn" onclick="moveItemStep('${item.id}', -1)" ${realIndex === 0 ? "disabled" : ""} title="上へ">▲</button>
-          <button class="tool-btn" onclick="moveItemStep('${item.id}', 1)" ${realIndex === items.length - 1 ? "disabled" : ""} title="下へ">▼</button>
-        `;
+                        <button class="tool-btn" onclick="moveItemStep('${item.id}', -1)" ${realIndex === 0 ? "disabled" : ""} title="上へ">上</button>
+                        <button class="tool-btn" onclick="moveItemStep('${item.id}', 1)" ${realIndex === items.length - 1 ? "disabled" : ""} title="下へ">下</button>
+                    `;
 
                 return `
-          <div class="photo-card ${isComp ? "comp" : ""}">
-            <div class="card-header">
-              <div class="card-meta">
-                ${isComp ? `<span class="comp-badge">COMP!</span>` : ""}
-                <span>${escapeHtml(item.year)} / ${escapeHtml(item.event)}</span>
-              </div>
-              <div class="card-tools">
-                ${sortButtons}
-                <button class="tool-btn" onclick="openFormModal('${item.id}')">✏️ 編集</button>
-              </div>
-            </div>
-            <h2 class="card-title">${escapeHtml(item.title)}</h2>
-            <div class="cuts-grid ${gridClass}">
-              ${buttonsHtml}
-            </div>
-          </div>
-        `;
+                        <div class="photo-card ${isComp ? "comp" : ""}">
+                            <div class="card-header">
+                                <div class="card-meta">
+                                    ${isComp ? `<span class="comp-badge">COMP</span>` : ""}
+                                    <span>${escapeHtml(item.year)} / ${escapeHtml(item.event)}</span>
+                                </div>
+                                <div class="card-tools">
+                                    ${sortButtons}
+                                    <button class="tool-btn" onclick="openFormModal('${item.id}')">編集</button>
+                                </div>
+                            </div>
+                            <h2 class="card-title">${escapeHtml(item.title)}</h2>
+                            <div class="cuts-grid ${gridClass}">
+                                ${buttonsHtml}
+                            </div>
+                        </div>
+                    `;
             }).join("");
         }
 
@@ -1092,7 +1484,7 @@
 
             const [moved] = list.splice(idx, 1);
             list.splice(targetIdx, 0, moved);
-            await saveStateToDB(appState);
+            await saveState();
             renderList();
         }
 
@@ -1106,13 +1498,13 @@
             if (direction === "top") list.unshift(moved);
             else list.push(moved);
 
-            await saveStateToDB(appState);
+            await saveState();
             closeModal("formModal");
             renderList();
         }
 
         // ==========================================
-        // 5. 衣装の追加・編集・削除モーダル
+        // 6. 衣装追加・編集・削除モーダル
         // ==========================================
         const PRESET_CUTS = ["全身", "ウエスト", "アップ", "座り", "限定カット"];
 
@@ -1192,10 +1584,7 @@
                 item.year = year;
                 item.event = event;
                 item.title = title;
-                item.cutList = selectedLabels.map(label => {
-                    if (oldMap[label]) return oldMap[label];
-                    return { label, owned: false, photo: null };
-                });
+                item.cutList = selectedLabels.map(label => oldMap[label] || { label, owned: false, photo: null });
             } else {
                 appState[currentMember].push({
                     id: `${currentMember}_${Date.now()}`,
@@ -1206,7 +1595,7 @@
                 });
             }
 
-            await saveStateToDB(appState);
+            await saveState();
             closeModal("formModal");
             renderList();
         }
@@ -1217,13 +1606,13 @@
             if (!confirm(`「${item.title}」をリストから完全に削除しますか？\n（登録した写真も削除されます）`)) return;
 
             appState[currentMember] = appState[currentMember].filter(i => i.id !== editingFormItemId);
-            await saveStateToDB(appState);
+            await saveState();
             closeModal("formModal");
             renderList();
         }
 
         // ==========================================
-        // 6. 各カットの所持・写真登録モーダル
+        // 7. カット編集・カメラ撮影・写真保存
         // ==========================================
         function openCutModal(itemId, cutIndex) {
             editingCutTarget = { itemId, cutIndex };
@@ -1239,7 +1628,7 @@
 
         function updateCutModalUI(cutData) {
             const toggleBtn = document.getElementById("toggleOwnedBtn");
-            toggleBtn.textContent = cutData.owned ? "✔ 所持中（タップで未所持に戻す）" : "＋ 所持済みにチェックする";
+            toggleBtn.textContent = cutData.owned ? "所持中（タップで未所持に戻す）" : "所持済みにチェックする";
             toggleBtn.className = cutData.owned ? "btn btn-outline" : "btn btn-owned";
 
             const previewArea = document.getElementById("previewArea");
@@ -1258,9 +1647,16 @@
             const { itemId, cutIndex } = editingCutTarget;
             const item = appState[currentMember].find(i => i.id === itemId);
             item.cutList[cutIndex].owned = !item.cutList[cutIndex].owned;
-            await saveStateToDB(appState);
+            await saveState();
             updateCutModalUI(item.cutList[cutIndex]);
             renderList();
+        }
+
+        function openPhotoPicker(mode, useCamera) {
+            photoTargetMode = mode;
+            const input = document.getElementById(useCamera ? "cameraInput" : "galleryInput");
+            input.value = "";
+            input.click();
         }
 
         function handleImageUpload(event) {
@@ -1288,14 +1684,23 @@
                     ctx.drawImage(img, 0, 0, w, h);
 
                     const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
-                    const { itemId, cutIndex } = editingCutTarget;
-                    const item = appState[currentMember].find(i => i.id === itemId);
-                    item.cutList[cutIndex].photo = compressedDataUrl;
-                    item.cutList[cutIndex].owned = true;
 
-                    await saveStateToDB(appState);
-                    updateCutModalUI(item.cutList[cutIndex]);
-                    renderList();
+                    if (photoTargetMode === "fav" && favTargetMember) {
+                        appState.favorites[favTargetMember] = compressedDataUrl;
+                        await saveState();
+                        renderHome();
+                    } else if (photoTargetMode === "cut" && editingCutTarget) {
+                        const { itemId, cutIndex } = editingCutTarget;
+                        const item = appState[currentMember].find(i => i.id === itemId);
+                        item.cutList[cutIndex].photo = compressedDataUrl;
+                        item.cutList[cutIndex].owned = true;
+                        await saveState();
+                        updateCutModalUI(item.cutList[cutIndex]);
+                        renderList();
+                    }
+
+                    photoTargetMode = null;
+                    favTargetMember = null;
                     event.target.value = "";
                 };
                 img.src = e.target.result;
@@ -1307,14 +1712,25 @@
             const { itemId, cutIndex } = editingCutTarget;
             const item = appState[currentMember].find(i => i.id === itemId);
             item.cutList[cutIndex].photo = null;
-            await saveStateToDB(appState);
+            await saveState();
             updateCutModalUI(item.cutList[cutIndex]);
             renderList();
         }
 
         // ==========================================
-        // 7. バックアップ & 共通ユーティリティ
+        // 8. バックアップ・復元・初期読込
         // ==========================================
+        async function resetToInitialList() {
+            if (!confirm("初期生写真リスト（竹内希来里・蔵盛妃那乃）を最初から読み込み直しますか？\n（※現在の記録や写真は初期状態に戻ります）")) {
+                return;
+            }
+            appState = buildDefaultState();
+            await saveState();
+            renderHome();
+            renderList();
+            alert("初期生写真リストを読み込みました。");
+        }
+
         function exportBackup() {
             const json = JSON.stringify(appState);
             const blob = new Blob([json], { type: "application/json" });
@@ -1335,10 +1751,11 @@
                 try {
                     const parsed = JSON.parse(e.target.result);
                     if (parsed.kirari && parsed.hinano) {
-                        appState = migrateIfNeeded(parsed);
-                        await saveStateToDB(appState);
+                        appState = normalizeState(parsed);
+                        await saveState();
+                        renderHome();
                         renderList();
-                        alert("バックアップから復元しました！");
+                        alert("バックアップから復元しました。");
                     } else {
                         alert("正しいバックアップファイルではありません。");
                     }
@@ -1353,7 +1770,7 @@
         function closeModal(id) { document.getElementById(id).classList.remove("open"); }
         function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
         function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, s => ({
+            return String(str || "").replace(/[&<>"']/g, s => ({
                 "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
             }[s]));
         }
