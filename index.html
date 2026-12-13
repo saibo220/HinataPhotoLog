@@ -1412,7 +1412,7 @@
                 const ownedCount = item.cutList.filter(c => c.owned).length;
 
                 if (currentFilter === "unownedOnly") return total > 0 && ownedCount === 0;
-                if (currentFilter === "unowned") return ownedCount < total;
+                if (currentFilter === "unowned") return ownedCount > 0 && total - ownedCount > 1;
                 if (currentFilter === "partial") return ownedCount > 0 && ownedCount < total;
                 if (currentFilter === "comp") return total > 0 && ownedCount === total;
                 return true;
